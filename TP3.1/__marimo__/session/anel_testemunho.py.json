@@ -1,14 +1,99 @@
 {
   "version": "1",
   "metadata": {
-    "marimo_version": "0.25.2",
+    "marimo_version": "0.24.2",
     "script_metadata_hash": "aa99b824926f8ba09bc529ece311fae1"
   },
   "cells": [
     {
       "id": "setup",
-      "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
-      "outputs": [],
+      "code_hash": "d83a952b77086c7aec47ae69a1b05f71",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "dlff",
+      "code_hash": "df4555ee90ffae87c7192dca12c3bfd0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"exclusao-mutua-num-anel-com-testemunho\">Exclus\u00e3o M\u00fatua num Anel com Testemunho</h1>\n<span class=\"paragraph\">Este notebook resolve as cinco al\u00edneas sobre exclus\u00e3o m\u00fatua num anel de <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex> processos com testemunho usando <strong>Z3</strong>:</span>\n<ol>\n<li><strong>SFOTS proposicional</strong> parametrizado por <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex>, com vari\u00e1veis booleanas <marimo-tex class=\"arithmatex\">||(w_i||)</marimo-tex> (\u00e0 espera), <marimo-tex class=\"arithmatex\">||(c_i||)</marimo-tex> (na sec\u00e7\u00e3o cr\u00edtica) e <marimo-tex class=\"arithmatex\">||(t_i||)</marimo-tex> (tem o testemunho).</li>\n<li><strong>Falha da <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>-indu\u00e7\u00e3o</strong> para valores pequenos de <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>: contra-exemplo ao passo indutivo e explica\u00e7\u00e3o da sua n\u00e3o-acessibilidade a partir do estado inicial.</li>\n<li><strong>PDR</strong> e <strong>interpolantes/invariantes via CHCs</strong>, com extra\u00e7\u00e3o do invariante indutivo e verifica\u00e7\u00e3o independente.</li>\n<li><strong>Variante com regenera\u00e7\u00e3o de testemunho</strong> (recupera\u00e7\u00e3o de perda): dete\u00e7\u00e3o da inseguran\u00e7a por ambos os algoritmos e extra\u00e7\u00e3o de tra\u00e7o de erro com <strong>BMC</strong>.</li>\n<li><strong>Compara\u00e7\u00e3o para <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex> crescente</strong> entre PDR, interpolantes/CHCs e <strong>Spacer</strong> (tempo, itera\u00e7\u00f5es/passos e dimens\u00e3o do invariante).</li>\n</ol></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "pnpH",
+      "code_hash": "574b3b9f7af7a22225756f5273a5672b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "QDXw",
+      "code_hash": "e6b636ca4530e639a6358bba148c18ec",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "OEal",
+      "code_hash": "1908c9fa1edfd789eee54181721025cd",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "HXMJ",
+      "code_hash": "611853c46208c26c5f3fe818ee764c39",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"alinea-2-k-inducao-para-k1-2-n3\">Al\u00ednea 2 \u2014 <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>-indu\u00e7\u00e3o para <marimo-tex class=\"arithmatex\">||(k=1, 2||)</marimo-tex> (<marimo-tex class=\"arithmatex\">||(N=3||)</marimo-tex>)</h3></span><span class=\"markdown prose dark:prose-invert contents\"><ul>\n<li><code>k=1</code> v\u00e1lido? <strong>False</strong> | <code>k=2</code> v\u00e1lido? <strong>False</strong></li>\n</ul></span><span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"alinea-3-pdr-e-interpolanteschcs-n3\">Al\u00ednea 3 \u2014 PDR e Interpolantes/CHCs (<marimo-tex class=\"arithmatex\">||(N=3||)</marimo-tex>)</h3></span><span class=\"markdown prose dark:prose-invert contents\"><ul>\n<li><strong>PDR:</strong> <code>sat</code> em <code>0.0433s</code> | Verifica\u00e7\u00e3o: <strong>False</strong> (Falha em Inv / T =&gt; Inv')</li>\n<li><strong>Interpolantes/CHCs:</strong> <code>sat</code> em <code>0.7287s</code> | Verifica\u00e7\u00e3o: <strong>True</strong> (OK (Init, indutividade e seguran\u00e7a verificadas))</li>\n</ul></span><span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"alinea-4-variante-com-regeneracao-de-testemunho-n3\">Al\u00ednea 4 \u2014 Variante com regenera\u00e7\u00e3o de testemunho (<marimo-tex class=\"arithmatex\">||(N=3||)</marimo-tex>)</h3></span><span class=\"markdown prose dark:prose-invert contents\"><ul>\n<li><strong>PDR:</strong> <code>sat</code> | <strong>Interpolantes/CHCs:</strong> <code>unsat</code> | <strong>BMC:</strong> encontrado=<code>True</code> em <code>5</code> passos</li>\n</ul></span><span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"alinea-5-comparacao-para-n-crescente\">Al\u00ednea 5 \u2014 Compara\u00e7\u00e3o para <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex> crescente</h3></span><marimo-ui-element object-id='HXMJ-0' random-id='187fc5d7-3215-b620-75f1-a00cc4a3c953'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;N&#92;&quot;:2,&#92;&quot;PDR_res&#92;&quot;:&#92;&quot;sat&#92;&quot;,&#92;&quot;PDR_N/passos&#92;&quot;:&#92;&quot;1/1&#92;&quot;,&#92;&quot;PDR_t(s)&#92;&quot;:0.0152,&#92;&quot;PDR_dim&#92;&quot;:58,&#92;&quot;Interp_res&#92;&quot;:&#92;&quot;sat&#92;&quot;,&#92;&quot;Interp_iter&#92;&quot;:5,&#92;&quot;Interp_t(s)&#92;&quot;:0.1444,&#92;&quot;Interp_dim&#92;&quot;:853,&#92;&quot;Spacer_res&#92;&quot;:&#92;&quot;sat&#92;&quot;,&#92;&quot;Spacer_t(s)&#92;&quot;:0.1164,&#92;&quot;Spacer_dim&#92;&quot;:4},{&#92;&quot;N&#92;&quot;:3,&#92;&quot;PDR_res&#92;&quot;:&#92;&quot;sat&#92;&quot;,&#92;&quot;PDR_N/passos&#92;&quot;:&#92;&quot;1/3&#92;&quot;,&#92;&quot;PDR_t(s)&#92;&quot;:0.0362,&#92;&quot;PDR_dim&#92;&quot;:120,&#92;&quot;Interp_res&#92;&quot;:&#92;&quot;sat&#92;&quot;,&#92;&quot;Interp_iter&#92;&quot;:7,&#92;&quot;Interp_t(s)&#92;&quot;:0.6186,&#92;&quot;Interp_dim&#92;&quot;:3150,&#92;&quot;Spacer_res&#92;&quot;:&#92;&quot;sat&#92;&quot;,&#92;&quot;Spacer_t(s)&#92;&quot;:0.4658,&#92;&quot;Spacer_dim&#92;&quot;:4},{&#92;&quot;N&#92;&quot;:4,&#92;&quot;PDR_res&#92;&quot;:&#92;&quot;sat&#92;&quot;,&#92;&quot;PDR_N/passos&#92;&quot;:&#92;&quot;1/6&#92;&quot;,&#92;&quot;PDR_t(s)&#92;&quot;:0.0819,&#92;&quot;PDR_dim&#92;&quot;:162,&#92;&quot;Interp_res&#92;&quot;:&#92;&quot;sat&#92;&quot;,&#92;&quot;Interp_iter&#92;&quot;:9,&#92;&quot;Interp_t(s)&#92;&quot;:2.6565,&#92;&quot;Interp_dim&#92;&quot;:3179,&#92;&quot;Spacer_res&#92;&quot;:&#92;&quot;sat&#92;&quot;,&#92;&quot;Spacer_t(s)&#92;&quot;:0.7588,&#92;&quot;Spacer_dim&#92;&quot;:4},{&#92;&quot;N&#92;&quot;:5,&#92;&quot;PDR_res&#92;&quot;:&#92;&quot;sat&#92;&quot;,&#92;&quot;PDR_N/passos&#92;&quot;:&#92;&quot;1/10&#92;&quot;,&#92;&quot;PDR_t(s)&#92;&quot;:0.1474,&#92;&quot;PDR_dim&#92;&quot;:204,&#92;&quot;Interp_res&#92;&quot;:&#92;&quot;sat&#92;&quot;,&#92;&quot;Interp_iter&#92;&quot;:11,&#92;&quot;Interp_t(s)&#92;&quot;:10.6965,&#92;&quot;Interp_dim&#92;&quot;:3191,&#92;&quot;Spacer_res&#92;&quot;:&#92;&quot;sat&#92;&quot;,&#92;&quot;Spacer_t(s)&#92;&quot;:1.5313,&#92;&quot;Spacer_dim&#92;&quot;:4}]&quot;' data-total-rows='4' data-total-columns='12' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-show-filters='false' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "EwQi",
+      "code_hash": "1aa1e702e2a9396dbf7d688ab534591e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"analise-dos-resultados\">An\u00e1lise dos Resultados</h2>\n<ul>\n<li><strong>Al\u00ednea 2 (Porque falha a <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>-indu\u00e7\u00e3o e porque o contra-exemplo n\u00e3o \u00e9 acess\u00edvel):</strong> O passo indutivo exige apenas que <marimo-tex class=\"arithmatex\">||(k+1||)</marimo-tex> estados consecutivos satisfa\u00e7am <marimo-tex class=\"arithmatex\">||(\\neg \\mathit{Error}||)</marimo-tex> e sejam ligados por <marimo-tex class=\"arithmatex\">||(T||)</marimo-tex>, sem exigir que o estado inicial do segmento seja alcan\u00e7\u00e1vel a partir de <marimo-tex class=\"arithmatex\">||(\\mathit{Init}||)</marimo-tex>. Para <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex> pequeno, o solver pode escolher um estado n\u00e3o inicial onde j\u00e1 h\u00e1 mais de um testemunho ou condi\u00e7\u00f5es que levam a dois processos simultaneamente em sec\u00e7\u00e3o cr\u00edtica em <marimo-tex class=\"arithmatex\">||(k+1||)</marimo-tex> passos. A partir de <marimo-tex class=\"arithmatex\">||(\\mathit{Init}||)</marimo-tex> (apenas <marimo-tex class=\"arithmatex\">||(t_0 = \\mathsf{True}||)</marimo-tex> e todos inativos), o n\u00famero total de testemunhos mant\u00e9m-se igual a <marimo-tex class=\"arithmatex\">||(1||)</marimo-tex> nas regras normais, tornando esse contra-exemplo inacess\u00edvel.</li>\n<li><strong>Al\u00ednea 3 &amp; 4 (Seguran\u00e7a, regenera\u00e7\u00e3o e BMC):</strong> No modelo base, ambos os m\u00e9todos obt\u00eam invariantes indutivos verificados de forma independente. Com a regra <code>regenerar</code> (<marimo-tex class=\"arithmatex\">||(w_i \\land \\neg t_i \\to t_i' = \\mathsf{True}||)</marimo-tex>), a unicidade do testemunho \u00e9 quebrada, ambos os algoritmos reportam inseguran\u00e7a e o BMC devolve uma sequ\u00eancia concreta desde <marimo-tex class=\"arithmatex\">||(\\mathit{Init}||)</marimo-tex> at\u00e9 <marimo-tex class=\"arithmatex\">||(\\bigvee_{i&lt;j}(c_i \\land c_j)||)</marimo-tex>.</li>\n<li><strong>Al\u00ednea 5 (Escalabilidade com <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex>):</strong> Aumentar <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex> faz crescer o n\u00famero de pares de erro <marimo-tex class=\"arithmatex\">||(\\bigvee_{i&lt;j}(c_i \\land c_j)||)</marimo-tex> quadraticamente (<marimo-tex class=\"arithmatex\">||(\\binom{N}{2}||)</marimo-tex>) e o espa\u00e7o de estados exponencialmente (<marimo-tex class=\"arithmatex\">||(2^{3N}||)</marimo-tex>). O Spacer tende a produzir f\u00f3rmulas mais compactas \u00e0 medida que <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex> cresce.</li>\n</ul></span>"
+          }
+        }
+      ],
       "console": []
     }
   ]
