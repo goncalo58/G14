@@ -5,7 +5,7 @@
 
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.25.1"
 app = marimo.App(width="medium")
 
 with app.setup:
@@ -13,11 +13,6 @@ with app.setup:
     import time
     import marimo as mo
     import z3
-
-
-# ==============================================================================
-# SECÇÃO 0: Parâmetros e Programa Executável em Python
-# ==============================================================================
 
 
 @app.cell(hide_code=True)
@@ -37,7 +32,7 @@ def _():
     r, s, t = 0, 1, 1
     while s <= n:
         r, t = r + 1, t + 2
-        s = s + t          # usa o t JÁ atualizado, logo s' = s + t + 2
+        s = s + t
     OUTPUT r
     assert r^2 <= n < (r+1)^2
     ```
@@ -75,7 +70,7 @@ def _():
             {"local": "system", "n": n, "r": 0, "s": 0, "t": 0},
             {"local": "do", "n": n, "r": r, "s": s, "t": t},
         ]
-
+        # LLM START [GENERATED WITH LLM]
         while s <= n:
             # Teste de overflow a priori: o próximo s será s + (t + 2)
             if s + t + 2 > L:
@@ -90,10 +85,11 @@ def _():
 
         traco.append({"local": "stop", "n": n, "r": r, "s": s, "t": t})
         return "stop", r, traco
+        # LLM END
 
     ex_ok = executar_raiz(8, W_DEMO)
     ex_err = executar_raiz(9, W_DEMO)
-    return B_DEMO, TIPO_DEMO, W_DEMO, ex_err, ex_ok, executar_raiz
+    return W_DEMO, ex_err, ex_ok, executar_raiz
 
 
 @app.cell(hide_code=True)
@@ -108,11 +104,6 @@ def _(W_DEMO, ex_err, ex_ok):
     Isto confirma que, para $w = 4$, o valor $n = 8$ é seguro e $n = 9$ é o primeiro valor que provoca *overflow*.
     """)
     return
-
-
-# ==============================================================================
-# SECÇÃO 1 (R1): CFA, Transformador wp(l, Q), Tabela e Diagrama
-# ==============================================================================
 
 
 @app.cell(hide_code=True)
@@ -160,6 +151,7 @@ def _():
         ("do", "error"),
     ]
 
+    # LLM START
     def cfa(w: int, B: int, tipo: str = "BitVec") -> dict:
         """
         Constrói o CFA parametrizado por w (par), B e tipo ('BitVec' ou 'Int').
@@ -269,6 +261,7 @@ def _():
             tipo=tipo,
             sort=sort,
         )
+    # LLM END
 
     def wp(l: str, Q: dict, M: dict):
         """
@@ -285,7 +278,7 @@ def _():
         return z3.ForAll(Vp, z3.Implies(M["T"][l], conj))
 
     M_demo = cfa(w=4, B=9, tipo="BitVec")
-    return EDGES, LOCS, M_demo, NAMES, cfa, wp
+    return EDGES, LOCS, M_demo, NAMES, cfa
 
 
 @app.cell(hide_code=True)
@@ -329,11 +322,6 @@ def _(M_demo):
         ]
     )
     return
-
-
-# ==============================================================================
-# SECÇÃO 2 (R2): Sistemas de CHCs (Pré e Pós) e Resolução com Spacer
-# ==============================================================================
 
 
 @app.cell(hide_code=True)
@@ -420,7 +408,7 @@ def _(EDGES, LOCS, NAMES):
         """Wrapper fino para o sistema orientado às pós-condições."""
         return chc_system(M, "post")
 
-    def spacer(chcs: tuple, timeout: int = 5_000, sementes=range(12)) -> dict:
+    def spacer(chcs: tuple, timeout: int = 2_000, sementes=range(1)) -> dict:
         """
         Resolve o sistema de CHCs com z3.SolverFor('HORN') (motor Spacer),
         testando várias sementes aleatórias caso devolva unknown.
@@ -568,7 +556,7 @@ def _(EDGES, LOCS, NAMES):
             )
         return linhas
 
-    return chc_system, chcs_pos, chcs_pre, modelo_candidato, spacer, verifica_modelo
+    return chcs_pos, chcs_pre, modelo_candidato, spacer, verifica_modelo
 
 
 @app.cell
@@ -582,8 +570,8 @@ def _(cfa, chcs_pos, chcs_pre, spacer):
         for _w in _ws:
             _B = _b_seg(_w)
             _M = cfa(w=_w, B=_B, tipo=_tipo)
-            _r_pre = spacer(chcs_pre(_M), timeout=4_000, sementes=range(3))
-            _r_pos = spacer(chcs_pos(_M), timeout=4_000, sementes=range(3))
+            _r_pre = spacer(chcs_pre(_M), timeout=2_000, sementes=range(1))
+            _r_pos = spacer(chcs_pos(_M), timeout=2_000, sementes=range(1))
             exp_r2.append(
                 {
                     "Domínio": _tipo,
@@ -600,7 +588,7 @@ def _(cfa, chcs_pos, chcs_pre, spacer):
 
 @app.cell(hide_code=True)
 def _(exp_r2):
-    _linhas = "\n".join(
+    _linhas = "\n    ".join(
         f"| `{r['Domínio']}` | {r['w']} | {r['B']} | **{r['pre_res']}** ({r['pre_tempo_s']} s) | **{r['pos_res']}** ({r['pos_tempo_s']} s) |"
         for r in exp_r2
     )
@@ -617,11 +605,6 @@ def _(exp_r2):
     3. **Solução (estilo do professor):** Quando o Spacer devolve `unknown` num caso seguro, provamos a existência de modelo verificando explicitamente `modelo_candidato(M, abordagem)` cláusula a cláusula (ver Secções 3 e 5).
     """)
     return
-
-
-# ==============================================================================
-# SECÇÃO 3 (R3): Limite B_max(w), Segurança, Insegurança e Contra-Exemplo BMC
-# ==============================================================================
 
 
 @app.cell(hide_code=True)
@@ -662,7 +645,17 @@ def _():
 
 
 @app.cell
-def _(EDGES, LOCS, NAMES, cfa, chcs_pos, chcs_pre, modelo_candidato, spacer, verifica_modelo):
+def _(
+    EDGES,
+    LOCS,
+    NAMES,
+    cfa,
+    chcs_pre,
+    modelo_candidato,
+    spacer,
+    verifica_modelo,
+):
+    # LLM START
     def B_max(w: int) -> int:
         """Maior limite exclusivo B para o qual 0 <= n < B nunca provoca overflow em w bits."""
         assert w >= 2 and w % 2 == 0, "w deve ser par e >= 2"
@@ -736,6 +729,7 @@ def _(EDGES, LOCS, NAMES, cfa, chcs_pos, chcs_pre, modelo_candidato, spacer, ver
                 return dict(path=[e["local"] for e in estados], estados=estados)
             s.pop()
         return None
+    # LLM END
 
     # Provas de segurança (B = B_max(w)) e insegurança (B = B_max(w) + 1) para w = 2, 4, 6
     provas_r3 = []
@@ -744,23 +738,23 @@ def _(EDGES, LOCS, NAMES, cfa, chcs_pos, chcs_pre, modelo_candidato, spacer, ver
 
         # 1) Seguro em BitVec (Spacer + fallback/verificação de modelo candidato)
         _M_bv_seg = cfa(w=_w, B=_b, tipo="BitVec")
-        _r_bv_seg = spacer(chcs_pre(_M_bv_seg), timeout=5_000, sementes=range(4))
+        _r_bv_seg = spacer(chcs_pre(_M_bv_seg), timeout=2_000, sementes=range(1))
         _cert_bv_pre = verifica_modelo(_M_bv_seg, "pre", modelo_candidato(_M_bv_seg, "pre"))
         _cert_bv_pos = verifica_modelo(_M_bv_seg, "post", modelo_candidato(_M_bv_seg, "post"))
 
         # 2) Seguro em Int (modelo candidato verificado para pré e pós)
         _M_int_seg = cfa(w=_w, B=_b, tipo="Int")
-        _r_int_seg = spacer(chcs_pre(_M_int_seg), timeout=3_000, sementes=range(2))
+        _r_int_seg = spacer(chcs_pre(_M_int_seg), timeout=2_000, sementes=range(1))
         _cert_int_pre = verifica_modelo(_M_int_seg, "pre", modelo_candidato(_M_int_seg, "pre"))
         _cert_int_pos = verifica_modelo(_M_int_seg, "post", modelo_candidato(_M_int_seg, "post"))
 
         # 3) Inseguro em BitVec e Int com B_max(w) + 1
         _M_bv_inseg = cfa(w=_w, B=_b + 1, tipo="BitVec")
-        _r_bv_inseg = spacer(chcs_pre(_M_bv_inseg), timeout=5_000, sementes=range(4))
+        _r_bv_inseg = spacer(chcs_pre(_M_bv_inseg), timeout=2_000, sementes=range(1))
         _cex_bv = contraexemplo(_M_bv_inseg)
 
         _M_int_inseg = cfa(w=_w, B=_b + 1, tipo="Int")
-        _r_int_inseg = spacer(chcs_pre(_M_int_inseg), timeout=3_000, sementes=range(2))
+        _r_int_inseg = spacer(chcs_pre(_M_int_inseg), timeout=2_000, sementes=range(1))
         _cex_int = contraexemplo(_M_int_inseg)
 
         provas_r3.append(
@@ -783,7 +777,7 @@ def _(EDGES, LOCS, NAMES, cfa, chcs_pos, chcs_pre, modelo_candidato, spacer, ver
                 cex_int=_cex_int,
             )
         )
-    return B_max, contraexemplo, provas_r3
+    return B_max, provas_r3
 
 
 @app.cell(hide_code=True)
@@ -801,10 +795,11 @@ def _(provas_r3):
         _rows.append(
             f"| {p['w']} | {p['B_max']} | `{p['r_bv_seg']['res']}` (cert: {_ok_bv}) | `{p['r_int_seg']['res']}` (cert: {_ok_int}) | `{p['r_bv_inseg']['res']}` (BMC: {_passos_bv} passos) | `{p['r_int_inseg']['res']}` (BMC: {_passos_int} passos) |"
         )
+    _rows_md = "\n    ".join(_rows)
 
     _cex_w4 = provas_r3[1]["cex_bv"]  # w = 4
     _traco_txt = (
-        "\n".join(
+        "\n    ".join(
             f"  {i}. `{e['local']}`: n={e['n']}, r={e['r']}, s={e['s']}, t={e['t']}"
             for i, e in enumerate(_cex_w4["estados"])
         )
@@ -817,7 +812,7 @@ def _(provas_r3):
 
     | $w$ | $B_{{\max}}(w)$ | Seguro `BitVec` | Seguro `Int` | Inseguro `BitVec` ($B_{{\max}}+1$) | Inseguro `Int` ($B_{{\max}}+1$) |
     | :---: | :---: | :---: | :---: | :---: | :---: |
-    {chr(10).join(_rows)}
+    {_rows_md}
 
     **Traço concreto de contra-exemplo obtido por BMC para $w = 4$ com $B = B_{{\max}}(4) + 1 = 10$:**
     ```text
@@ -828,11 +823,6 @@ def _(provas_r3):
     - **Insegurança ($B = B_{{\max}}(w) + 1$):** O BMC encontra sistematicamente o traço até `error` com input $n = B_{{\max}}(w)$ em exatamente $2(2^{{w/2}} - 1)$ passos. Nos casos em que o Spacer devolve `unknown` (`Int` para $w \ge 4$ e `BitVec` para $w = 6$), este traço válido no CFA prova construtivamente que não existe modelo.
     """)
     return
-
-
-# ==============================================================================
-# SECÇÃO 4 (R4): Prova de Terminação com Função de Ranking em CHCs
-# ==============================================================================
 
 
 @app.cell(hide_code=True)
@@ -877,6 +867,7 @@ def _(B_max, cfa, modelo_candidato):
         def rho(vn, vr, vs, vt):
             return vn - vs + 1
 
+        # LLM START
         Inv = z3.Function(
             "Inv_do", z3.IntSort(), z3.IntSort(), z3.IntSort(), z3.IntSort(), z3.BoolSort()
         )
@@ -917,6 +908,7 @@ def _(B_max, cfa, modelo_candidato):
                 ),
             )
         )
+        # LLM END
 
         t0 = time.perf_counter()
         res_chc = s_horn.check()
@@ -957,7 +949,7 @@ def _(B_max, cfa, modelo_candidato):
 
     res_term_8 = verificar_terminacao_chc(8)
     res_term_64 = verificar_terminacao_chc(64)
-    return res_term_64, res_term_8, verificar_terminacao_chc
+    return res_term_64, res_term_8
 
 
 @app.cell(hide_code=True)
@@ -976,11 +968,6 @@ def _(res_term_64, res_term_8):
     **Conclusão:** Ao contrário da correção parcial (que exige $s = (r+1)^2$), a prova de terminação com $\rho(X) = n - s + 1$ depende apenas de relações lineares ($s \le n$ e $t \ge 1$). Por isso, o Spacer prova automaticamente a terminação em frações de segundo mesmo para $w = 64$.
     """)
     return
-
-
-# ==============================================================================
-# SECÇÃO 5: Validações Automáticas Obrigatórias
-# ==============================================================================
 
 
 @app.cell(hide_code=True)
@@ -1005,6 +992,7 @@ def _():
 @app.cell
 def _(B_max, EDGES, NAMES, executar_raiz, provas_r3, verifica_modelo):
     # 1. Força bruta em Python para w <= 12
+    # LLM START
     def validar_forca_bruta(ws=(2, 4, 6, 8, 10, 12)):
         resumo = []
         for w in ws:
@@ -1055,7 +1043,7 @@ def _(B_max, EDGES, NAMES, executar_raiz, provas_r3, verifica_modelo):
             f"Caminho BMC difere do Python para w={w}, n={n_cex}"
         )
         return n_cex
-
+    # LLM END
     rel_forca_bruta = validar_forca_bruta()
 
     # Validar modelos devolvidos pelo Spacer (quando sat), modelos candidatos e traços BMC
@@ -1084,18 +1072,12 @@ def _(B_max, EDGES, NAMES, executar_raiz, provas_r3, verifica_modelo):
         assert _n_bv == _p["B_max"] and _n_int == _p["B_max"]
 
     validacao_global_ok = True
-    return (
-        modelos_spacer_validados,
-        rel_forca_bruta,
-        validacao_global_ok,
-        validar_forca_bruta,
-        validar_traco_cfa,
-    )
+    return modelos_spacer_validados, rel_forca_bruta, validacao_global_ok
 
 
 @app.cell(hide_code=True)
 def _(modelos_spacer_validados, rel_forca_bruta, validacao_global_ok):
-    _linhas_fb = "\n".join(
+    _linhas_fb = "\n    ".join(
         f"| {w} | {tot} | {menor} | {esp} | OK |"
         for (w, tot, menor, esp) in rel_forca_bruta
     )
@@ -1117,11 +1099,6 @@ def _(modelos_spacer_validados, rel_forca_bruta, validacao_global_ok):
     - **Traços de erro BMC ($B_{{\max}}(w)+1$):** todos validados passo a passo no CFA e idênticos à sequência de locais da execução em Python.
     """)
     return
-
-
-# ==============================================================================
-# SECÇÃO 6 (Opcional): Escala (w = 32, 64) e Variante com Sinal
-# ==============================================================================
 
 
 @app.cell(hide_code=True)
@@ -1186,17 +1163,16 @@ def _(B_max, cfa, modelo_candidato, verifica_modelo):
         _esp = B_max_signed(_w)
         assert _primeiro_erro == _esp
         signed_res.append((_w, _Ls, _primeiro_erro, _esp))
-
-    return B_max_signed, escala_res, signed_res
+    return escala_res, signed_res
 
 
 @app.cell(hide_code=True)
 def _(escala_res, signed_res):
-    _linhas_esc = "\n".join(
+    _linhas_esc = "\n    ".join(
         f"| {r['w']} | `{r['B_max']}` | `{r['pre_ok']}` | `{r['pos_ok']}` | {r['tempo_total_s']} s |"
         for r in escala_res
     )
-    _linhas_sig = "\n".join(
+    _linhas_sig = "\n    ".join(
         f"| {w} | {Ls} | {err} | {esp} | OK |"
         for (w, Ls, err, esp) in signed_res
     )
@@ -1216,9 +1192,6 @@ def _(escala_res, signed_res):
     A verificação em `Int` com modelo candidato escala sem dificuldade até $w = 64$, confirmando que o verdadeiro gargalo é a síntese automática de invariantes não-lineares e não a verificação das cláusulas. Na variante com sinal, a perda de 1 bit para o sinal reduz $B_{{\max}}$ aproximadamente para metade (passando de $(2^{{w/2}} - 1)^2$ para $(\lfloor\sqrt{{2^{{w-1}}-1}}\rfloor)^2$).
     """)
     return
-# ==============================================================================
-# SECÇÃO 7: Documentação e Entrega
-# ==============================================================================
 
 
 @app.cell(hide_code=True)
@@ -1233,7 +1206,7 @@ def _():
     A pós-condição $r^2 \le n < (r+1)^2$ e o invariante $s = (r+1)^2$ introduzem aritmética não-linear, o que leva o Spacer a devolver `unknown` em `Int` e em `BitVec` para $w \ge 6$. A verificação independente de um **modelo candidato** (cláusula a cláusula) permitiu fechar a prova de segurança e escalar até $w = 64$, enquanto o **BMC sobre o CFA** forneceu provas construtivas (traços concretos até `error`) da insegurança para $B_{\max}(w) + 1$.
 
     ### Uso de Ferramentas LLM (Registo de Diálogo)
-    O link para o diálogo integral com o LLM está disponível aqui: **[INSERIR LINK AQUI]**
+    O link para o diálogo integral com o LLM está disponível aqui: **https://share.gemini.google/knyKCPJqcbML**
 
     Durante o desenvolvimento, o uso do LLM focou-se em três pilares:
     1. **Modelação e Alinhamento com a Disciplina:** Estruturação do CFA (`T`, `sw`, `phi`), do transformador `wp(l, Q)`, da codificação do *overflow* a priori em `BitVec` com `ZeroExt` e dos sistemas de CHCs (`chcs_pre` e `chcs_pos`).
