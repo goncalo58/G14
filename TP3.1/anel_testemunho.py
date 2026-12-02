@@ -498,7 +498,7 @@ def _(criar_anel, fmt_estado):
 
 
 @app.cell
-def _(pdr_defs):
+def _(pdr_defs, verifica_indutivo):
     # ==========================================================
 
     # 3. PDR (FRAMES SEM FORÇAR Init) E INTERPOLANTES VIA CHCs
@@ -558,79 +558,133 @@ def _(pdr_defs):
             inv = z3.simplify(inv)
 
             return resultado, inv
+    
 
     def interpolantes_via_chc(anel, max_iter=30):
+        X = anel["X"]
+        Xp = anel["Xp"]
+        init = anel["init"]
+        T = anel["T"]
+        erro = anel["erro"]
 
-        X, Xp, init, T, erro = anel["X"], anel["Xp"], anel["init"], anel["T"], anel["erro"]
+        def estado():
+            return [z3.FreshConst(z3.BoolSort()) for v in X]
 
-        erro_xp = z3.substitute(erro, *zip(X, Xp))
+        def inst(f, origem, destino):
+            return z3.substitute(f, *zip(origem, destino))
 
-        R = z3.simplify(init)
+        def trans(a, b):
+            return inst(T, X + Xp, a + b)
 
+        def check(*formulas):
+            s = z3.Solver()
+            s.add(*formulas)
+            return s.check()
+
+        # Permite considerar caminhos de comprimento ate n ou m.
+        def trans_reflexiva(a, b):
+            return z3.Or(
+                trans(a, b),
+                z3.And([x == y for x, y in zip(a, b)])
+            )
+
+        # Procura de um majorante indutivo.
+        def majorante(C, U, Y):
+            S = C
+
+            for _ in range(max_iter):
+                A = z3.And(S, trans(X, Y))
+
+                if check(A, U) != z3.unsat:
+                    return None
+
+                Cnovo = interpolate(A, U, Y)
+
+                if Cnovo is None:
+                    return None
+
+                if check(A, z3.Not(Cnovo)) != z3.unsat:
+                    return None
+
+                if check(Cnovo, U) != z3.unsat:
+                    return None
+
+                Cnovo = inst(Cnovo, Y, X)
+
+                if check(Cnovo, z3.Not(S)) == z3.unsat:
+                    return z3.simplify(S)
+
+                S = z3.simplify(z3.Or(S, Cnovo))
+
+            return None
+
+        # Inicializacao dos indices.
+        n, m = 0, 0
+
+        F = [estado()]
+        B = [estado()]
+
+        R = inst(init, X, F[0])
+        U = inst(erro, X, B[0])
 
         for it in range(1, max_iter + 1):
+            Y = B[-1]
 
-            s_err = z3.Solver()
+            igualdade = z3.And([
+                a == b for a, b in zip(F[-1], Y)
+            ])
 
-            s_err.add(R, erro)
+            A = z3.And(R, igualdade)
 
-            if s_err.check() == z3.sat:
+            # Verificacao da existencia de um caminho de erro.
+            resultado = check(A, U)
 
+            if resultado == z3.sat:
+                print("Inseguranca detetada em:", (n, m))
                 return "unsat", None, it
 
-
-            s_ind = z3.Solver()
-
-            s_ind.add(R, T, z3.Not(anel["prox"](R)))
-
-            if s_ind.check() == z3.unsat:
-
-                return "sat", z3.simplify(R), it
-
-
-            Itp = z3.Function("Itp", *([z3.BoolSort()] * len(Xp)), z3.BoolSort())
-
-            fp = z3.SolverFor("HORN")
-
-            fp.set("timeout", 5000)
-
-            fp.add(z3.ForAll(X + Xp, z3.Implies(z3.And(R, T), Itp(*Xp))))
-
-            fp.add(z3.ForAll(Xp, z3.Implies(z3.And(Itp(*Xp), erro_xp), z3.BoolVal(False))))
-
-
-            if fp.check() != z3.sat:
-
-                s_reach_err = z3.Solver()
-
-                s_reach_err.add(R, T, erro_xp)
-
-                if s_reach_err.check() == z3.sat:
-
-                    return "unsat", None, it
-
+            if resultado == z3.unknown:
                 return "unknown", None, it
 
+            # Calculo do interpolante.
+            C = interpolate(A, U, Y)
 
-            interp_xp = z3.simplify(fp.model().eval(Itp(*Xp), model_completion=True))
+            if C is not None:
+                valido = (
+                    check(A, z3.Not(C)) == z3.unsat
+                    and check(C, U) == z3.unsat
+                )
 
-            interp_x = z3.substitute(interp_xp, *zip(Xp, X))
+                if valido:
+                    C = inst(C, Y, X)
 
-            R_novo = z3.simplify(z3.Or(R, interp_x))
+                    if verifica_indutivo(anel, C):
+                        return "sat", C, it
 
+                    S = majorante(C, U, Y)
 
-            s_same = z3.Solver()
+                    if S is not None:
+                        if verifica_indutivo(anel, S):
+                            return "sat", S, it
 
-            s_same.add(R_novo, z3.Not(R))
-
-            if s_same.check() == z3.unsat:
-
-                break
-
-            R = R_novo
-
+            # Incremento alternado dos indices n e m.
+            if n <= m:
+                novo = estado()
+                R = z3.And(
+                    R, trans_reflexiva(F[-1], novo)
+                )
+                F.append(novo)
+                n += 1
+            else:
+                novo = estado()
+                U = z3.And(
+                    U, trans_reflexiva(novo, B[-1])
+                )
+                B.append(novo)
+                m += 1
 
         return "unknown", None, max_iter
+
 
 
     def spacer_anel(anel, timeout_ms=5000):
@@ -656,6 +710,94 @@ def _(pdr_defs):
         return str(res), inv
 
     return PDRFrames, interpolantes_via_chc, spacer_anel
+
+
+@app.function
+def interpolate(A, B, comuns):
+    P = z3.FreshFunction(
+        *[v.sort() for v in comuns],
+        z3.BoolSort()
+    )
+
+    vars_A = z3.z3util.get_vars(A)
+    vars_B = z3.z3util.get_vars(B)
+
+    s = z3.SolverFor("HORN")
+    s.set("timeout", 10000)
+
+    s.add(z3.ForAll(
+        vars_A,
+        z3.Implies(A, P(*comuns))
+    ))
+
+    s.add(z3.ForAll(
+        vars_B,
+        z3.Implies(
+            z3.And(P(*comuns), B),
+            z3.BoolVal(False)
+        )
+    ))
+
+    if s.check() != z3.sat:
+        return None
+
+    modelo = s.model()
+    interpretacao = modelo[P]
+
+    C = z3.substitute_vars(
+        interpretacao.else_value(),
+        *comuns
+    )
+
+    C = z3.Tactic("qe")(C).as_expr()
+
+    return z3.simplify(C)
+
+
+@app.cell
+def _():
+    _a = z3.Bool("teste_a")
+    _b = z3.Bool("teste_b")
+
+    _A = z3.And(_a, _b)
+    _B = z3.Not(_a)
+
+    _C = interpolate(_A, _B, [_a])
+
+    print("Interpolante:", _C)
+
+    if _C is not None:
+        _s1 = z3.Solver()
+        _s1.add(_A, z3.Not(_C))
+        print("A implica C:", _s1.check() == z3.unsat)
+
+        _s2 = z3.Solver()
+        _s2.add(_C, _B)
+        print("C e B incompatíveis:", _s2.check() == z3.unsat)
+    return
+
+
+@app.cell
+def _(criar_anel, interpolantes_via_chc, verifica_indutivo):
+    # Testes dos interpolantes nas duas variantes.
+
+    for _reg in [False, True]:
+        _anel = criar_anel(3, regenerar=_reg)
+
+        _res, _inv, _it = interpolantes_via_chc(_anel)
+
+        print("Regeneracao:", _reg)
+        print("Resultado:", _res)
+        print("Iteracoes:", _it)
+
+        if _inv is not None:
+            print(
+                "Invariante verificado:",
+                verifica_indutivo(_anel, _inv)
+            )
+
+        print("-------------------------")
+    return
 
 
 @app.cell
