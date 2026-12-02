@@ -28,6 +28,119 @@ def _():
 
 @app.cell
 def _():
+    _pdr_outputs, pdr_defs = pdr_lia.app.run()
+
+    print("Classe PDR disponível:", "PDR" in pdr_defs)
+    print("Verificador disponível:", "e_modelo" in pdr_defs)
+    return (pdr_defs,)
+
+
+@app.function
+# Traducao do SFOTS proposicional para um CFA inteiro.
+# Cada booleano e representado por 0 ou 1.
+
+def anel_para_cfa(anel):
+    X = anel["X"]
+    Xp = anel["Xp"]
+
+    nomes = [v.sexpr() for v in X]
+
+    Y = [z3.Int(n) for n in nomes]
+    Yp = [z3.Int(n + "'") for n in nomes]
+
+    def traduz(f):
+        return z3.substitute(
+            f,
+            *zip(X + Xp,
+                 [v == 1 for v in Y + Yp])
+        )
+
+    dominio = z3.And(
+        [z3.Or(v == 0, v == 1) for v in Y]
+    )
+
+    dominio_p = z3.And(
+        [z3.Or(v == 0, v == 1) for v in Yp]
+    )
+
+    inicial = z3.And(
+        dominio_p,
+        z3.substitute(
+            traduz(anel["init"]),
+            *zip(Y, Yp)
+        )
+    )
+
+    transicao = z3.And(
+        dominio,
+        dominio_p,
+        traduz(anel["T"])
+    )
+
+    erro_cfa = z3.And(
+        dominio,
+        traduz(anel["erro"]),
+        *[a == b for a, b in zip(Y, Yp)]
+    )
+
+    class AnelCFA:
+        def __init__(self):
+            self.nomes = nomes
+            self.X = Y
+            self.Xp = Yp
+            self.init = "system"
+            self.error = "error"
+            self.locais = ["system", "do", "error"]
+            self.programa = "Exclusao mutua em anel"
+
+            self.ramos = {
+                ("system", "do"): inicial,
+                ("do", "do"): transicao,
+                ("do", "error"): erro_cfa
+            }
+
+        def linha(self, f):
+            return z3.substitute(
+                f, *zip(self.X, self.Xp)
+            )
+
+        def entradas(self, l):
+            return [
+                (a, t)
+                for (a, b), t in self.ramos.items()
+                if b == l
+            ]
+
+    return AnelCFA()
+
+
+@app.cell
+def _(criar_anel, pdr_defs):
+    # Teste do PDR original no sistema seguro.
+
+    _cfa_teste = anel_para_cfa(criar_anel(3))
+
+    _pdr_teste = pdr_defs["PDR"](
+        _cfa_teste,
+        max_N=15,
+        max_passos=3000
+    )
+
+    _resultado, _inv = _pdr_teste.resolve()
+
+    print("Resultado:", _resultado)
+    print("Frames:", _pdr_teste.N)
+
+    if _resultado == "sat":
+        print(
+            "Invariante verificado:",
+            pdr_defs["e_modelo"](_cfa_teste, _inv)
+        )
+    return
+
+
+@app.cell
+def _():
     mo.md(r"""
     # Exclusão Mútua num Anel com Testemunho
 
@@ -385,7 +498,7 @@ def _(criar_anel, fmt_estado):
 
 
 @app.cell
-def _():
+def _(pdr_defs):
     # ==========================================================
 
     # 3. PDR (FRAMES SEM FORÇAR Init) E INTERPOLANTES VIA CHCs
@@ -397,182 +510,54 @@ def _():
 
         return z3.And(cubo) if len(cubo) > 1 else (cubo[0] if cubo else z3.BoolVal(True))
 
+    # Adaptador para o PDR original disponibilizado pelo professor.
+    # Mantem a interface utilizada nas restantes alineas.
 
     class PDRFrames:
-
         def __init__(self, anel, max_N=15, max_passos=3000):
+            self.anel = anel
+            self.cfa = anel_para_cfa(anel)
 
-            self.A = anel
-
-            self.max_N = max_N
-
-            self.max_passos = max_passos
-
-            self.lemas = []
+            self.pdr = pdr_defs["PDR"](
+                self.cfa,
+                max_N=max_N,
+                max_passos=max_passos
+            )
 
             self.N = 0
-
             self.passos = 0
-
-
-        def F(self, i: int):
-
-            if i == 0:
-
-                return self.A["init"]
-
-            lemas_i = [z3.Not(conj(c)) for c, k in self.lemas if k >= i]
-
-            return z3.And(lemas_i) if lemas_i else z3.BoolVal(True)
-
-
-        def tem_pred(self, cubo, i: int):
-
-            s = z3.Solver()
-
-            s.add(self.F(i - 1), self.A["T"], self.A["prox"](conj(cubo)))
-
-            return s.model() if s.check() == z3.sat else None
-
-
-        def generaliza(self, cubo, i: int):
-
-            atual = list(cubo)
-
-            for lit in list(cubo):
-
-                cand = [x for x in atual if not x.eq(lit)]
-
-                if self.tem_pred(cand, i) is None:
-
-                    atual = cand
-
-            return atual
-
-
-        def add_lema(self, cubo, nivel: int):
-
-            for lem in self.lemas:
-
-                if len(lem[0]) == len(cubo) and all(a.eq(b) for a, b in zip(lem[0], cubo)):
-
-                    lem[1] = max(lem[1], nivel)
-
-                    return
-
-            self.lemas.append([list(cubo), nivel])
-
-
-        def bloqueia(self, cubo_ini, nivel_ini: int):
-
-            pilha = [(list(cubo_ini), nivel_ini)]
-
-            while pilha:
-
-                self.passos += 1
-
-                if self.passos > self.max_passos:
-
-                    return "limite"
-
-                cubo, nivel = pilha[-1]
-
-                if nivel == 0:
-
-                    s0 = z3.Solver()
-
-                    s0.add(self.A["init"], conj(cubo))
-
-                    if s0.check() == z3.sat:
-
-                        return "cex"
-
-                    return "falha_init"
-
-                m = self.tem_pred(cubo, nivel)
-
-                if m is None:
-
-                    g = self.generaliza(cubo, nivel)
-
-                    j = nivel
-
-                    while j < self.N and self.tem_pred(g, j + 1) is None:
-
-                        j += 1
-
-                    self.add_lema(g, j)
-
-                    pilha.pop()
-
-                else:
-
-                    pred_lits = [
-
-                        v if bool(z3.is_true(m.eval(v, model_completion=True))) else z3.Not(v)
-
-                        for v in self.A["X"]
-
-                    ]
-
-                    pilha.append((pred_lits, nivel - 1))
-
-            return "ok"
-
-
-        def propaga(self):
-
-            for i in range(1, self.N + 1):
-
-                for lem in self.lemas:
-
-                    if lem[1] == i and self.tem_pred(lem[0], i + 1) is None:
-
-                        lem[1] = i + 1
-
-                chk = z3.Solver()
-
-                chk.add(self.F(i + 1), z3.Not(self.F(i)))
-
-                if chk.check() == z3.unsat:
-
-                    return i
-
-            return None
-
+            self.modelo = None
 
         def resolve(self):
+            resultado, testemunha = self.pdr.resolve()
 
-            c = self.A["c"]
+            self.N = self.pdr.N
+            self.passos = self.pdr.passos
 
-            N = self.A["N"]
+            if resultado != "sat":
+                return resultado, None
 
-            erros = [[c[i], c[j]] for i in range(N) for j in range(i + 1, N)]
+            self.modelo = testemunha
 
-            while self.N < self.max_N:
+            if not pdr_defs["e_modelo"](
+                self.cfa, self.modelo
+            ):
+                return "unknown", None
 
-                self.N += 1
+            # Conversao do invariante inteiro para booleanos.
+            inv = z3.substitute(
+                self.modelo["do"],
+                *[
+                    (y, z3.If(x, 1, 0))
+                    for x, y in zip(
+                        self.anel["X"], self.cfa.X
+                    )
+                ]
+            )
 
-                for ce in erros:
+            inv = z3.simplify(inv)
 
-                    st = self.bloqueia(ce, self.N)
-
-                    if st == "cex":
-
-                        return "unsat", None
-
-                    if st in ("limite", "falha_init"):
-
-                        return "unknown", None
-
-                pf = self.propaga()
-
-                if pf is not None:
-
-                    return "sat", z3.simplify(self.F(pf + 1))
-
-            return "unknown", None
-
+            return resultado, inv
 
     def interpolantes_via_chc(anel, max_iter=30):
 
@@ -671,6 +656,31 @@ def _():
         return str(res), inv
 
     return PDRFrames, interpolantes_via_chc, spacer_anel
+
+
+@app.cell
+def _(PDRFrames, criar_anel, verifica_indutivo):
+    # Testes do PDR original nas duas variantes.
+
+    for _reg in [False, True]:
+        _anel = criar_anel(3, regenerar=_reg)
+        _pdr = PDRFrames(_anel)
+
+        _res, _invariante = _pdr.resolve()
+
+        print("Regeneracao:", _reg)
+        print("Resultado:", _res)
+        print("Frames:", _pdr.N)
+        print("Passos:", _pdr.passos)
+
+        if _invariante is not None:
+            print(
+                "Invariante verificado:",
+                verifica_indutivo(_anel, _invariante)
+            )
+
+        print("-------------------------")
+    return
 
 
 @app.cell
