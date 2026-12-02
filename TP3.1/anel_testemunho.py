@@ -688,24 +688,54 @@ def _(pdr_defs, verifica_indutivo):
 
 
     def spacer_anel(anel, timeout_ms=5000):
+        X = anel["X"]
+        Xp = anel["Xp"]
+        init = anel["init"]
+        T = anel["T"]
+        erro = anel["erro"]
 
-        X, Xp, init, T, erro = anel["X"], anel["Xp"], anel["init"], anel["T"], anel["erro"]
-
-        Inv = z3.Function("Inv", *([z3.BoolSort()] * len(X)), z3.BoolSort())
+        Inv = z3.FreshFunction(
+            *[v.sort() for v in X],
+            z3.BoolSort()
+        )
 
         fp = z3.SolverFor("HORN")
-
         fp.set("timeout", timeout_ms)
 
-        fp.add(z3.ForAll(X, z3.Implies(init, Inv(*X))))
+        fp.add(z3.ForAll(
+            X, z3.Implies(init, Inv(*X))
+        ))
 
-        fp.add(z3.ForAll(X + Xp, z3.Implies(z3.And(Inv(*X), T), Inv(*Xp))))
+        fp.add(z3.ForAll(
+            X + Xp,
+            z3.Implies(
+                z3.And(Inv(*X), T),
+                Inv(*Xp)
+            )
+        ))
 
-        fp.add(z3.ForAll(X, z3.Implies(z3.And(Inv(*X), erro), z3.BoolVal(False))))
+        fp.add(z3.ForAll(
+            X,
+            z3.Implies(
+                z3.And(Inv(*X), erro),
+                z3.BoolVal(False)
+            )
+        ))
 
         res = fp.check()
+        inv = None
 
-        inv = z3.simplify(fp.model().eval(Inv(*X), model_completion=True)) if res == z3.sat else None
+        if res == z3.sat:
+            modelo = fp.model()
+            interpretacao = modelo[Inv]
+
+            inv = z3.substitute_vars(
+                interpretacao.else_value(),
+                *X
+            )
+
+            inv = z3.Tactic("qe")(inv).as_expr()
+            inv = z3.simplify(inv)
 
         return str(res), inv
 
@@ -800,6 +830,192 @@ def _(criar_anel, interpolantes_via_chc, verifica_indutivo):
     return
 
 
+@app.function
+# Pesquisa em largura dos estados acessiveis.
+
+def bfs_anel(anel):
+    from collections import deque
+
+    X = anel["X"]
+    Xp = anel["Xp"]
+
+    def modelos(formula, variaveis):
+        s = z3.Solver()
+        s.add(formula)
+
+        while True:
+            res = s.check()
+
+            if res == z3.unsat:
+                break
+
+            if res == z3.unknown:
+                raise RuntimeError("BFS inconclusiva")
+
+            m = s.model()
+
+            estado = tuple(
+                z3.is_true(m.eval(v, model_completion=True))
+                for v in variaveis
+            )
+
+            yield estado
+
+            s.add(z3.Or([
+                v != z3.BoolVal(b)
+                for v, b in zip(variaveis, estado)
+            ]))
+
+    def fixar(variaveis, estado):
+        return z3.And([
+            v == z3.BoolVal(b)
+            for v, b in zip(variaveis, estado)
+        ])
+
+    iniciais = list(modelos(anel["init"], X))
+    visitados = set(iniciais)
+    fila = deque(iniciais)
+
+    while fila:
+        atual = fila.popleft()
+
+        s = z3.Solver()
+        s.add(fixar(X, atual), anel["erro"])
+
+        if s.check() == z3.sat:
+            return "unsat", len(visitados)
+
+        sucessores = modelos(
+            z3.And(fixar(X, atual), anel["T"]),
+            Xp
+        )
+
+        for seguinte in sucessores:
+            if seguinte not in visitados:
+                visitados.add(seguinte)
+                fila.append(seguinte)
+
+    return "sat", len(visitados)
+
+
+@app.cell
+def _(
+    PDRFrames,
+    criar_anel,
+    interpolantes_via_chc,
+    spacer_anel,
+    verifica_indutivo,
+):
+    # Comparacao dos algoritmos com a BFS.
+
+    for _n in [2, 3]:
+        for _reg in [False, True]:
+
+            _anel = criar_anel(_n, regenerar=_reg)
+
+            _rb, _estados = bfs_anel(_anel)
+            _rp, _ip = PDRFrames(_anel).resolve()
+            _ri, _ii, _ = interpolantes_via_chc(_anel)
+            _rs, _is = spacer_anel(_anel)
+
+            print("N:", _n)
+            print("Regeneracao:", _reg)
+            print("BFS:", _rb)
+            print("PDR:", _rp)
+            print("Interpolantes:", _ri)
+            print("Spacer:", _rs)
+            print("Estados visitados:", _estados)
+
+            print("Concordancia:",
+                  _rb == _rp == _ri == _rs)
+
+            for _nome, _res, _inv in [
+                ("PDR", _rp, _ip),
+                ("Interpolantes", _ri, _ii),
+                ("Spacer", _rs, _is)
+            ]:
+                if _res == "sat":
+                    print(
+                        "Invariante", _nome, ":",
+                        _inv is not None
+                        and verifica_indutivo(_anel, _inv)
+                    )
+
+            print("-------------------------")
+    return
+
+
+@app.function
+# Validacao independente do traco de erro do BMC.
+
+def validar_traco_bmc(anel, estados, acoes):
+    X = anel["X"]
+    Xp = anel["Xp"]
+
+    if not estados or acoes is None:
+        return False
+
+    if len(estados) != len(acoes) + 1:
+        return False
+
+    def fixar(variaveis, estado):
+        return z3.And([
+            v == z3.BoolVal(estado[x.sexpr()])
+            for v, x in zip(variaveis, X)
+        ])
+
+    # Verificar o estado inicial.
+    s = z3.Solver()
+    s.add(anel["init"], fixar(X, estados[0]))
+
+    if s.check() != z3.sat:
+        return False
+
+    # Verificar todas as transicoes e acoes.
+    ramos = dict(anel["ramos"])
+
+    for i, acao in enumerate(acoes):
+        if acao not in ramos:
+            return False
+
+        s = z3.Solver()
+        s.add(
+            fixar(X, estados[i]),
+            fixar(Xp, estados[i + 1]),
+            anel["T"],
+            ramos[acao]
+        )
+
+        if s.check() != z3.sat:
+            return False
+
+    # Verificar se o ultimo estado e de erro.
+    s = z3.Solver()
+    s.add(anel["erro"], fixar(X, estados[-1]))
+
+    return s.check() == z3.sat
+
+
+@app.cell
+def _(criar_anel):
+    for _n in [2, 3]:
+        _anel = criar_anel(_n, regenerar=True)
+
+        _k, _traco, _acoes = bmc_com_acoes(
+            _anel, kmax=10
+        )
+
+        print("N:", _n)
+        print("Comprimento do traco:", _k)
+        print("Acoes:", _acoes)
+        print(
+            "Traco validado:",
+            validar_traco_bmc(_anel, _traco, _acoes)
+        )
+        print("-------------------------")
+    return
+
+
 @app.cell
 def _(PDRFrames, criar_anel, verifica_indutivo):
     # Testes do PDR original nas duas variantes.
@@ -825,22 +1041,100 @@ def _(PDRFrames, criar_anel, verifica_indutivo):
     return
 
 
+@app.function
+# ==========================================================
+# 3, 4 & 5. EXECUÇÃO, VARIANTE COM BMC E COMPARAÇÃO EM N
+# ==========================================================
+# BMC com identificacao das acoes.
+
+def bmc_com_acoes(anel, kmax=10):
+    X, Xp, T, init, erro = (
+        anel["X"], anel["Xp"], anel["T"],
+        anel["init"], anel["erro"]
+    )
+
+    passos = [
+        [z3.Bool(f"{v.sexpr()}@{k}") for v in X]
+        for k in range(kmax + 1)
+    ]
+
+    s = z3.Solver()
+    s.add(z3.substitute(init, *zip(X, passos[0])))
+
+    for k in range(kmax + 1):
+        sc = z3.Solver()
+        sc.add(
+            s.assertions(),
+            z3.substitute(erro, *zip(X, passos[k]))
+        )
+
+        if sc.check() == z3.sat:
+            m = sc.model()
+
+            estados = [
+                {
+                    v.sexpr(): bool(z3.is_true(
+                        m.eval(
+                            passos[step][idx],
+                            model_completion=True
+                        )
+                    ))
+                    for idx, v in enumerate(X)
+                }
+                for step in range(k + 1)
+            ]
+
+            acoes = []
+
+            for step in range(k):
+                fix = [
+                    passos[step][idx] ==
+                    z3.BoolVal(estados[step][v.sexpr()])
+                    for idx, v in enumerate(X)
+                ] + [
+                    passos[step + 1][idx] ==
+                    z3.BoolVal(estados[step + 1][v.sexpr()])
+                    for idx, v in enumerate(X)
+                ]
+
+                acao_nome = "(desconhecida)"
+
+                for nome_r, f_r in anel["ramos"]:
+                    sa = z3.Solver()
+
+                    sa.add(
+                        *fix,
+                        z3.substitute(
+                            f_r,
+                            *zip(
+                                X + Xp,
+                                passos[step] + passos[step + 1]
+                            )
+                        )
+                    )
+
+                    if sa.check() == z3.sat:
+                        acao_nome = nome_r
+                        break
+
+                acoes.append(acao_nome)
+
+            return k, estados, acoes
+
+        if k < kmax:
+            s.add(z3.substitute(
+                T,
+                *zip(X + Xp, passos[k] + passos[k + 1])
+            ))
+
+    return None, None, None
+
+
 @app.cell
-def _(
-    PDRFrames,
-    criar_anel,
-    fmt_estado,
-    interpolantes_via_chc,
-    s3,
-    spacer_anel,
-    verifica_indutivo,
-):
+def _(PDRFrames, interpolantes_via_chc, s3, verifica_indutivo):
     # ==========================================================
-
-    # 3, 4 & 5. EXECUÇÃO, VARIANTE COM BMC E COMPARAÇÃO EM N
-
+    # 3. PDR E INTERPOLANTES
     # ==========================================================
-
 
     t0 = time.perf_counter()
 
@@ -848,8 +1142,10 @@ def _(
 
     t_pdr = time.perf_counter() - t0
 
-    ok_pdr = verifica_indutivo(s3, inv_pdr) if inv_pdr is not None else False
-
+    ok_pdr = (
+        verifica_indutivo(s3, inv_pdr)
+        if inv_pdr is not None else False
+    )
 
     t0 = time.perf_counter()
 
@@ -857,126 +1153,91 @@ def _(
 
     t_int = time.perf_counter() - t0
 
-    ok_int = verifica_indutivo(s3, inv_int) if inv_int is not None else False
+    ok_int = (
+        verifica_indutivo(s3, inv_int)
+        if inv_int is not None else False
+    )
 
+    mo.md(
+        f"### 3. PDR e Interpolantes/CHCs ($N=3$)\n"
+        f"- **PDR:** `{res_pdr}` em `{t_pdr:.3f}s` | "
+        f"Invariante verificado: **{ok_pdr}**\n"
+        f"  `{inv_pdr}`\n"
+        f"- **Interpolantes/CHCs:** `{res_int}` em "
+        f"`{t_int:.3f}s` ({it_int} iters) | "
+        f"Invariante verificado: **{ok_int}**\n"
+        f"  `{inv_int}`"
+    )
+    return
+
+
+@app.cell
+def _(PDRFrames, criar_anel, fmt_estado, interpolantes_via_chc):
+    # ==========================================================
+    # 4. VARIANTE COM REGENERACAO E BMC
+    # ==========================================================
 
     s3_reg = criar_anel(3, regenerar=True)
 
-    res_pdr_reg, _ = PDRFrames(s3_reg, max_N=8, max_passos=1000).resolve()
+    res_pdr_reg, _ = PDRFrames(
+        s3_reg, max_N=8, max_passos=1000
+    ).resolve()
 
-    res_int_reg, _, _ = interpolantes_via_chc(s3_reg, max_iter=15)
+    res_int_reg, _, _ = interpolantes_via_chc(
+        s3_reg, max_iter=15
+    )
 
-
-    def bmc_com_acoes(anel, kmax=10):
-
-        X, Xp, T, init, erro = anel["X"], anel["Xp"], anel["T"], anel["init"], anel["erro"]
-
-        passos = [[z3.Bool(f"{v.sexpr()}@{k}") for v in X] for k in range(kmax + 1)]
-
-        s = z3.Solver()
-
-        s.add(z3.substitute(init, *zip(X, passos[0])))
-
-
-        for k in range(kmax + 1):
-
-            sc = z3.Solver()
-
-            sc.add(s.assertions(), z3.substitute(erro, *zip(X, passos[k])))
-
-            if sc.check() == z3.sat:
-
-                m = sc.model()
-
-                estados = [
-
-                    {v.sexpr(): bool(z3.is_true(m.eval(passos[step][idx], model_completion=True)))
-
-                     for idx, v in enumerate(X)}
-
-                    for step in range(k + 1)
-
-                ]
-
-                acoes = []
-
-                for step in range(k):
-
-                    fix = [
-
-                        (passos[step][idx] == z3.BoolVal(estados[step][v.sexpr()]))
-
-                        for idx, v in enumerate(X)
-
-                    ] + [
-
-                        (passos[step + 1][idx] == z3.BoolVal(estados[step + 1][v.sexpr()]))
-
-                        for idx, v in enumerate(X)
-
-                    ]
-
-                    acao_nome = "(desconhecida)"
-
-                    for nome_r, f_r in anel["ramos"]:
-
-                        sa = z3.Solver()
-
-                        sa.add(*fix, z3.substitute(f_r, *zip(X + Xp, passos[step] + passos[step + 1])))
-
-                        if sa.check() == z3.sat:
-
-                            acao_nome = nome_r
-
-                            break
-
-                    acoes.append(acao_nome)
-
-                return k, estados, acoes
-
-
-            if k < kmax:
-
-                s.add(z3.substitute(T, *zip(X + Xp, passos[k] + passos[k + 1])))
-
-        return None, None, None
-
-
-    k_err, traco_err, acoes_err = bmc_com_acoes(s3_reg, kmax=10)
+    k_err, traco_err, acoes_err = bmc_com_acoes(
+        s3_reg, kmax=10
+    )
 
     traco_txt = ""
 
     if traco_err:
-
         for idx, st in enumerate(traco_err):
-
-            traco_txt += f"passo {idx}: {fmt_estado(s3_reg, st)}\n"
+            traco_txt += (
+                f"passo {idx}: {fmt_estado(s3_reg, st)}\n"
+            )
 
             if idx < len(acoes_err):
-
                 traco_txt += f"   --> {acoes_err[idx]}\n"
 
+    mo.md(
+        f"### 4. Variante com regeneração ($N=3$)\n"
+        f"- **PDR:** `{res_pdr_reg}` | "
+        f"**Interpolantes/CHCs:** `{res_int_reg}` | "
+        f"**BMC:** erro em `{k_err}` passos\n"
+        f"```\n{traco_txt}```"
+    )
+    return
+
+
+@app.cell
+def _(PDRFrames, criar_anel, interpolantes_via_chc, spacer_anel):
+    # ==========================================================
+    # 5. COMPARACAO PARA N CRESCENTE
+    # ==========================================================
 
     tabela_comp = []
 
-    for n in [2, 3, 4]:
-
+    for n in [2, 3]:
         sn = criar_anel(n, regenerar=False)
-
 
         ta = time.perf_counter()
 
-        rp, ip = PDRFrames(sn, max_N=12, max_passos=2000).resolve()
+        rp, ip = PDRFrames(
+            sn, max_N=12, max_passos=2000
+        ).resolve()
 
         dt_p = time.perf_counter() - ta
 
-
         ta = time.perf_counter()
 
-        ri, ii, iter_i = interpolantes_via_chc(sn, max_iter=25)
+        ri, ii, iter_i = interpolantes_via_chc(
+            sn, max_iter=25
+        )
 
         dt_i = time.perf_counter() - ta
-
 
         ta = time.perf_counter()
 
@@ -984,50 +1245,25 @@ def _(
 
         dt_s = time.perf_counter() - ta
 
-
         tabela_comp.append({
-
             "N": n,
-
-            "PDR": f"{rp} ({dt_p:.3f}s, tam={len(str(ip)) if ip is not None else 0})",
-
-            "Interp_CHC": f"{ri} ({dt_i:.3f}s, it={iter_i}, tam={len(str(ii)) if ii is not None else 0})",
-
-            "Spacer": f"{rs} ({dt_s:.3f}s, tam={len(str(is_)) if is_ is not None else 0})",
-
+            "PDR": (
+                f"{rp} ({dt_p:.3f}s, "
+                f"tam={len(str(ip)) if ip is not None else 0})"
+            ),
+            "Interp_CHC": (
+                f"{ri} ({dt_i:.3f}s, it={iter_i}, "
+                f"tam={len(str(ii)) if ii is not None else 0})"
+            ),
+            "Spacer": (
+                f"{rs} ({dt_s:.3f}s, "
+                f"tam={len(str(is_)) if is_ is not None else 0})"
+            ),
         })
 
-
     mo.vstack([
-
-        mo.md(
-
-            f"### 3. PDR e Interpolantes/CHCs ($N=3$)\n"
-
-            f"- **PDR:** `{res_pdr}` em `{t_pdr:.3f}s` | Invariante verificado: **{ok_pdr}**\n"
-
-            f"  `{inv_pdr}`\n"
-
-            f"- **Interpolantes/CHCs:** `{res_int}` em `{t_int:.3f}s` ({it_int} iters) | Invariante verificado: **{ok_int}**\n"
-
-            f"  `{inv_int}`"
-
-        ),
-
-        mo.md(
-
-            f"### 4. Variante com regeneração ($N=3$)\n"
-
-            f"- **PDR:** `{res_pdr_reg}` | **Interpolantes/CHCs:** `{res_int_reg}` | **BMC:** erro em `{k_err}` passos\n"
-
-            f"```\n{traco_txt}```"
-
-        ),
-
         mo.md("### 5. Comparação para $N$ crescente"),
-
         mo.ui.table(tabela_comp, selection=None),
-
     ])
     return
 
