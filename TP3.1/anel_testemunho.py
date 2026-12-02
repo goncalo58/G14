@@ -1213,57 +1213,97 @@ def _(PDRFrames, criar_anel, fmt_estado, interpolantes_via_chc):
 
 
 @app.cell
-def _(PDRFrames, criar_anel, interpolantes_via_chc, spacer_anel):
+def _(
+    PDRFrames,
+    criar_anel,
+    interpolantes_via_chc,
+    spacer_anel,
+    verifica_indutivo,
+):
     # ==========================================================
     # 5. COMPARACAO PARA N CRESCENTE
     # ==========================================================
 
+    def tamanho_invariante(inv):
+        if inv is None:
+            return None
+
+        visitados = set()
+
+        def contar(f):
+            if f.get_id() in visitados:
+                return 0
+
+            visitados.add(f.get_id())
+
+            return 1 + sum(contar(a) for a in f.children())
+
+        return contar(inv)
+
+
     tabela_comp = []
 
-    for n in [2, 3]:
-        sn = criar_anel(n, regenerar=False)
+    for _n in [2, 3]:
+        for _reg in [False, True]:
 
-        ta = time.perf_counter()
+            _sn = criar_anel(_n, regenerar=_reg)
 
-        rp, ip = PDRFrames(
-            sn, max_N=12, max_passos=2000
-        ).resolve()
+            # PDR
+            _pdr = PDRFrames(
+                _sn, max_N=15, max_passos=3000
+            )
 
-        dt_p = time.perf_counter() - ta
+            _ta = time.perf_counter()
+            _rp, _ip = _pdr.resolve()
+            _dt_p = time.perf_counter() - _ta
 
-        ta = time.perf_counter()
+            # Interpolantes
+            _ta = time.perf_counter()
+            _ri, _ii, _iter_i = interpolantes_via_chc(
+                _sn, max_iter=30
+            )
+            _dt_i = time.perf_counter() - _ta
 
-        ri, ii, iter_i = interpolantes_via_chc(
-            sn, max_iter=25
-        )
+            # Spacer
+            _ta = time.perf_counter()
+            _rs, _is = spacer_anel(
+                _sn, timeout_ms=5000
+            )
+            _dt_s = time.perf_counter() - _ta
 
-        dt_i = time.perf_counter() - ta
+            _concordancia = (
+                _rp == _ri == _rs
+                and _rp in ["sat", "unsat"]
+            )
 
-        ta = time.perf_counter()
+            for _alg, _res, _inv, _tempo, _iter in [
+                ("PDR", _rp, _ip, _dt_p, _pdr.N),
+                ("Interpolantes", _ri, _ii, _dt_i, _iter_i),
+                ("Spacer", _rs, _is, _dt_s, None)
+            ]:
 
-        rs, is_ = spacer_anel(sn, timeout_ms=4000)
+                _valido = (
+                    _inv is not None
+                    and verifica_indutivo(_sn, _inv)
+                    if _res == "sat"
+                    else None
+                )
 
-        dt_s = time.perf_counter() - ta
-
-        tabela_comp.append({
-            "N": n,
-            "PDR": (
-                f"{rp} ({dt_p:.3f}s, "
-                f"tam={len(str(ip)) if ip is not None else 0})"
-            ),
-            "Interp_CHC": (
-                f"{ri} ({dt_i:.3f}s, it={iter_i}, "
-                f"tam={len(str(ii)) if ii is not None else 0})"
-            ),
-            "Spacer": (
-                f"{rs} ({dt_s:.3f}s, "
-                f"tam={len(str(is_)) if is_ is not None else 0})"
-            ),
-        })
+                tabela_comp.append({
+                    "N": _n,
+                    "Regeneracao": "Sim" if _reg else "Nao",
+                    "Algoritmo": _alg,
+                    "Resultado": _res,
+                    "Tempo (s)": round(_tempo, 4),
+                    "Frames/Iteracoes": _iter,
+                    "Tamanho": tamanho_invariante(_inv),
+                    "Invariante valido": _valido,
+                    "Concordancia": _concordancia
+                })
 
     mo.vstack([
-        mo.md("### 5. Comparação para $N$ crescente"),
-        mo.ui.table(tabela_comp, selection=None),
+        mo.md("### 5. Comparação para N crescente"),
+        mo.ui.table(tabela_comp, selection=None)
     ])
     return
 
