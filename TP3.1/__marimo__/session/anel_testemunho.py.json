@@ -7,7 +7,7 @@
   "cells": [
     {
       "id": "setup",
-      "code_hash": "d83a952b77086c7aec47ae69a1b05f71",
+      "code_hash": "f26ddff4bde81abdc890feee9e281e06",
       "outputs": [
         {
           "type": "data",
@@ -19,21 +19,47 @@
       "console": []
     },
     {
-      "id": "ZGra",
-      "code_hash": "abbdcf22ff83a5ebe1fd01b65169c2e8",
+      "id": "IjmA",
+      "code_hash": "2503b5e93a6a1775c7b8d8e7ea845a81",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"exclusao-mutua-num-anel-com-testemunho\">Exclus\u00e3o M\u00fatua num Anel com Testemunho</h1>\n<span class=\"paragraph\">Resolu\u00e7\u00e3o em <strong>Z3</strong> das 5 al\u00edneas:</span>\n<ol>\n<li><strong>SFOTS proposicional</strong> parametrizado por <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex>.</li>\n<li><strong>Falha da <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>-indu\u00e7\u00e3o</strong> para <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex> pequeno, contra-exemplo ao passo indutivo e prova/explica\u00e7\u00e3o da n\u00e3o-acessibilidade.</li>\n<li><strong>PDR</strong> (seguindo a l\u00f3gica de frames de <code>pdr_lia.py</code>) e <strong>interpolantes via CHCs</strong>, com verifica\u00e7\u00e3o independente do invariante.</li>\n<li><strong>Variante com regenera\u00e7\u00e3o de testemunho</strong>: dete\u00e7\u00e3o pelos dois algoritmos e tra\u00e7o de erro com <strong>BMC</strong>.</li>\n<li><strong>Compara\u00e7\u00e3o para <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex> crescente</strong> entre PDR, interpolantes/CHCs e <strong>Spacer</strong>.</li>\n</ol></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"exclusao-mutua-num-anel-com-testemunho\">Exclus\u00e3o m\u00fatua num anel com testemunho</h1>\n<table>\n<thead>\n<tr>\n<th>sec\u00e7\u00e3o</th>\n<th>conte\u00fado</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>SFOTS proposicional parametrizado por <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex> (e verifica\u00e7\u00e3o das suas propriedades estruturais)</td>\n</tr>\n<tr>\n<td>2</td>\n<td><marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>-indu\u00e7\u00e3o: falha para <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex> pequeno, contraexemplo do passo e porque n\u00e3o \u00e9 acess\u00edvel</td>\n</tr>\n<tr>\n<td>3</td>\n<td>PDR do professor (<code>pdr_lia.py</code>, sem altera\u00e7\u00f5es), interpolantes via CHC's e Spacer</td>\n</tr>\n<tr>\n<td>4</td>\n<td>Variante com regenera\u00e7\u00e3o do testemunho: BMC e os dois algoritmos</td>\n</tr>\n<tr>\n<td>5</td>\n<td>Compara\u00e7\u00e3o para <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex> crescente: PDR, interpolantes e Spacer</td>\n</tr>\n<tr>\n<td>6</td>\n<td>Decis\u00f5es e limita\u00e7\u00f5es</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\">Execu\u00e7\u00e3o: <code>marimo edit --sandbox anel_com_testemunho_final.py</code>, com o <code>pdr_lia.py</code> na mesma pasta\n(Python <marimo-tex class=\"arithmatex\">||(\\ge||)</marimo-tex> 3.14, Marimo 0.25.2). Todos os resultados s\u00e3o calculados pelo c\u00f3digo; nenhum n\u00famero do texto\nfoi escrito \u00e0 m\u00e3o.</span></span>"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "HEaP",
-      "code_hash": "d193648d300dc4c08dc2402cca7c669f",
+      "id": "JUot",
+      "code_hash": "daa0d6472e422ed07de3d6a3e44b6112",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"parametros\">Par\u00e2metros</h3></span><marimo-ui-element object-id='JUot-0' random-id='a027f66f-6e19-0199-ca9e-cd9eac7f7951'><marimo-slider data-initial-value='3' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eN nos exemplos detalhados&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-start='2' data-stop='5' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='&quot;horizontal&quot;' data-show-value='true' data-include-input='false' data-full-width='false'></marimo-slider></marimo-ui-element><marimo-ui-element object-id='JUot-1' random-id='b32e1ae2-6f6c-fd54-a143-d64d4f4982f4'><marimo-slider data-initial-value='6' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003ek m\u00e1ximo na k-indu\u00e7\u00e3o&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-start='1' data-stop='10' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='&quot;horizontal&quot;' data-show-value='true' data-include-input='false' data-full-width='false'></marimo-slider></marimo-ui-element><marimo-ui-element object-id='JUot-2' random-id='a946b57f-2c51-7f3d-feae-54faeeeed9a1'><marimo-slider data-initial-value='5' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eN m\u00e1ximo na compara\u00e7\u00e3o (sec\u00e7\u00e3o 5)&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-start='2' data-stop='8' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='&quot;horizontal&quot;' data-show-value='true' data-include-input='false' data-full-width='false'></marimo-slider></marimo-ui-element><marimo-ui-element object-id='JUot-3' random-id='85199d7c-739e-dccf-d283-847fb58bebfe'><marimo-slider data-initial-value='20' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003etempo limite por execu\u00e7\u00e3o (s)&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-start='5' data-stop='120' data-step='5' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='&quot;horizontal&quot;' data-show-value='true' data-include-input='false' data-full-width='false'></marimo-slider></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nYkQ",
+      "code_hash": "435e6c3a0447158cab59556758951c8c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"1-o-sfots-do-anel\">1. O SFOTS do anel</h2>\n<span class=\"paragraph\">Cada processo <marimo-tex class=\"arithmatex\">||(i||)</marimo-tex> tem <marimo-tex class=\"arithmatex\">||(w_i||)</marimo-tex> (\u00e0 espera), <marimo-tex class=\"arithmatex\">||(c_i||)</marimo-tex> (na sec\u00e7\u00e3o cr\u00edtica) e <marimo-tex class=\"arithmatex\">||(t_i||)</marimo-tex> (tem o testemunho);\n<em>inativo</em> <marimo-tex class=\"arithmatex\">||(= \\neg w_i \\wedge \\neg c_i||)</marimo-tex>. Inicialmente todos est\u00e3o inativos e s\u00f3 <marimo-tex class=\"arithmatex\">||(t_0||)</marimo-tex> \u00e9 verdadeiro.\nEm cada transi\u00e7\u00e3o move-se um \u00fanico processo <marimo-tex class=\"arithmatex\">||(i||)</marimo-tex> (com <marimo-tex class=\"arithmatex\">||(j = (i+1) \\bmod N||)</marimo-tex>); o que n\u00e3o \u00e9 mencionado fica igual:</span>\n<table>\n<thead>\n<tr>\n<th>regra</th>\n<th>guarda</th>\n<th>efeito</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>pedir(i)</code></td>\n<td><marimo-tex class=\"arithmatex\">||(\\neg w_i \\wedge \\neg c_i||)</marimo-tex></td>\n<td><marimo-tex class=\"arithmatex\">||(w_i'||)</marimo-tex></td>\n</tr>\n<tr>\n<td><code>entrar(i)</code></td>\n<td><marimo-tex class=\"arithmatex\">||(w_i \\wedge t_i||)</marimo-tex></td>\n<td><marimo-tex class=\"arithmatex\">||(\\neg w_i' \\wedge c_i'||)</marimo-tex></td>\n</tr>\n<tr>\n<td><code>sair(i)</code></td>\n<td><marimo-tex class=\"arithmatex\">||(c_i||)</marimo-tex></td>\n<td><marimo-tex class=\"arithmatex\">||(\\neg c_i' \\wedge \\neg t_i' \\wedge t_j'||)</marimo-tex></td>\n</tr>\n<tr>\n<td><code>passar(i)</code></td>\n<td><marimo-tex class=\"arithmatex\">||(\\neg w_i \\wedge \\neg c_i \\wedge t_i||)</marimo-tex></td>\n<td><marimo-tex class=\"arithmatex\">||(\\neg t_i' \\wedge t_j'||)</marimo-tex></td>\n</tr>\n<tr>\n<td><code>regenerar(i)</code> (s\u00f3 na variante)</td>\n<td><marimo-tex class=\"arithmatex\">||(w_i \\wedge \\neg t_i||)</marimo-tex></td>\n<td><marimo-tex class=\"arithmatex\">||(t_i'||)</marimo-tex></td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\"><strong>Erro:</strong> <marimo-tex class=\"arithmatex\">||(\\bigvee_{i&lt;j} c_i \\wedge c_j||)</marimo-tex>. A seguran\u00e7a \u00e9 a sua nega\u00e7\u00e3o.\nInterpreta\u00e7\u00f5es do enunciado: <code>entrar</code> faz <marimo-tex class=\"arithmatex\">||(w_i||)</marimo-tex> passar a falso; a guarda de <code>sair</code> \u00e9 s\u00f3 <marimo-tex class=\"arithmatex\">||(c_i||)</marimo-tex>; <marimo-tex class=\"arithmatex\">||(N \\ge 2||)</marimo-tex>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "aXTs",
+      "code_hash": "0c30625d2ea365492ea5d317ca7a6199",
       "outputs": [
         {
           "type": "data",
@@ -45,21 +71,8 @@
       "console": []
     },
     {
-      "id": "Mgrc",
-      "code_hash": "6d16e9daa8d45b424fe3c40392475415",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"2-k-inducao-n3\">2. <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>-indu\u00e7\u00e3o (<marimo-tex class=\"arithmatex\">||(N=3||)</marimo-tex>)</h3>\n<ul>\n<li><code>k=1</code>: base_ok=True, passo_ok=False, provada=False</li>\n<li><code>k=2</code>: base_ok=True, passo_ok=False, provada=False</li>\n</ul>\n<span class=\"paragraph\"><strong>Contra-exemplo ao passo indutivo (<code>k=1</code>):</strong>\n<div class=\"language-scdoc codehilite\"><pre><span></span><code>  s_0: P0(w=0,c=0,t=0) | P1(w=0,c=1,t=0) | P2(w=1,c=0,t=1)\n  s_1: P0(w=0,c=0,t=0) | P1(w=0,c=1,t=0) | P2(w=0,c=1,t=1)\n</code></pre></div></span>\n<span class=\"paragraph\"><strong>Porque n\u00e3o \u00e9 acess\u00edvel:</strong> O passo indutivo parte de estados arbitr\u00e1rios que satisfazem <code>seguro</code> sem exigir alcan\u00e7abilidade a partir de <code>init</code>. No anel original, <code>init =&gt; inv_estrutural</code> \u00e9 <code>True</code> e <code>inv_estrutural /\\ T =&gt; inv_estrutural'</code> \u00e9 <code>True</code>, onde <code>inv_estrutural</code> imp\u00f5e exatamente 1 testemunho e <code>c_i =&gt; t_i</code>. Estados como <code>s_0</code> (com 2 testemunhos e/ou <code>c_2=1, t_2=0</code>) violam essa propriedade conservada e n\u00e3o s\u00e3o acess\u00edveis a partir de <code>init</code>.</span></span>"
-          }
-        }
-      ],
-      "console": []
-    },
-    {
-      "id": "Ozjy",
-      "code_hash": "646c492aaa60c73cd9b969e2c888202b",
+      "id": "jXaX",
+      "code_hash": "a6db261c9247a777926c6520e3939ebd",
       "outputs": [
         {
           "type": "data",
@@ -71,26 +84,364 @@
       "console": []
     },
     {
-      "id": "wsIy",
-      "code_hash": "c11987ceac29cdfe83ecd84db6a23d8f",
+      "id": "Tyjr",
+      "code_hash": "8293e71e29ef0b1625156e6f71665110",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"3-pdr-e-interpolanteschcs-n3\">3. PDR e Interpolantes/CHCs (<marimo-tex class=\"arithmatex\">||(N=3||)</marimo-tex>)</h3>\n<ul>\n<li><strong>PDR:</strong> <code>sat</code> em <code>0.674s</code> | Invariante verificado: <strong>True</strong>\n  <code>And(Not(And(c_0, w_1, t_1)),\n    Not(And(c_0, c_1)),\n    Not(And(c_0, t_2)),\n    Not(And(c_0, c_2)),\n    Not(And(c_1, c_2)),\n    Not(And(c_0, Not(t_0))),\n    Not(And(t_0, t_1)),\n    Not(And(c_0, t_1)),\n    Not(And(t_0, c_1)),\n    Not(And(t_0, t_2)),\n    Not(And(c_2, Not(t_2))),\n    Not(And(c_1, Not(t_1))),\n    Not(And(t_1, t_2)))</code></li>\n<li><strong>Interpolantes/CHCs:</strong> <code>unknown</code> em <code>0.017s</code> (30 iters) | Invariante verificado: <strong>False</strong>\n  <code>None</code></li>\n</ul></span><span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"4-variante-com-regeneracao-n3\">4. Variante com regenera\u00e7\u00e3o (<marimo-tex class=\"arithmatex\">||(N=3||)</marimo-tex>)</h3>\n<ul>\n<li><strong>PDR:</strong> <code>unsat</code> | <strong>Interpolantes/CHCs:</strong> <code>unknown</code> | <strong>BMC:</strong> erro em <code>5</code> passos\n<div class=\"language-verilog codehilite\"><pre><span></span><code><span class=\"n\">passo</span><span class=\"w\"> </span><span class=\"mh\">0</span><span class=\"o\">:</span><span class=\"w\"> </span><span class=\"n\">P0</span><span class=\"p\">(</span><span class=\"n\">w</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">,</span><span class=\"n\">c</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">,</span><span class=\"n\">t</span><span class=\"o\">=</span><span class=\"mh\">1</span><span class=\"p\">)</span><span class=\"w\"> </span><span class=\"o\">|</span><span class=\"w\"> </span><span class=\"n\">P1</span><span class=\"p\">(</span><span class=\"n\">w</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">,</span><span class=\"n\">c</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">,</span><span class=\"n\">t</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">)</span><span class=\"w\"> </span><span class=\"o\">|</span><span class=\"w\"> </span><span class=\"n\">P2</span><span class=\"p\">(</span><span class=\"n\">w</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">,</span><span class=\"n\">c</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">,</span><span class=\"n\">t</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">)</span>\n<span class=\"w\">   </span><span class=\"o\">--&gt;</span><span class=\"w\"> </span><span class=\"n\">pedir</span><span class=\"p\">(</span><span class=\"mh\">0</span><span class=\"p\">)</span>\n<span class=\"n\">passo</span><span class=\"w\"> </span><span class=\"mh\">1</span><span class=\"o\">:</span><span class=\"w\"> </span><span class=\"n\">P0</span><span class=\"p\">(</span><span class=\"n\">w</span><span class=\"o\">=</span><span class=\"mh\">1</span><span class=\"p\">,</span><span class=\"n\">c</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">,</span><span class=\"n\">t</span><span class=\"o\">=</span><span class=\"mh\">1</span><span class=\"p\">)</span><span class=\"w\"> </span><span class=\"o\">|</span><span class=\"w\"> </span><span class=\"n\">P1</span><span class=\"p\">(</span><span class=\"n\">w</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">,</span><span class=\"n\">c</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">,</span><span class=\"n\">t</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">)</span><span class=\"w\"> </span><span class=\"o\">|</span><span class=\"w\"> </span><span class=\"n\">P2</span><span class=\"p\">(</span><span class=\"n\">w</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">,</span><span class=\"n\">c</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">,</span><span class=\"n\">t</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">)</span>\n<span class=\"w\">   </span><span class=\"o\">--&gt;</span><span class=\"w\"> </span><span class=\"n\">pedir</span><span class=\"p\">(</span><span class=\"mh\">2</span><span class=\"p\">)</span>\n<span class=\"n\">passo</span><span class=\"w\"> </span><span class=\"mh\">2</span><span class=\"o\">:</span><span class=\"w\"> </span><span class=\"n\">P0</span><span class=\"p\">(</span><span class=\"n\">w</span><span class=\"o\">=</span><span class=\"mh\">1</span><span class=\"p\">,</span><span class=\"n\">c</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">,</span><span class=\"n\">t</span><span class=\"o\">=</span><span class=\"mh\">1</span><span class=\"p\">)</span><span class=\"w\"> </span><span class=\"o\">|</span><span class=\"w\"> </span><span class=\"n\">P1</span><span class=\"p\">(</span><span class=\"n\">w</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">,</span><span class=\"n\">c</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">,</span><span class=\"n\">t</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">)</span><span class=\"w\"> </span><span class=\"o\">|</span><span class=\"w\"> </span><span class=\"n\">P2</span><span class=\"p\">(</span><span class=\"n\">w</span><span class=\"o\">=</span><span class=\"mh\">1</span><span class=\"p\">,</span><span class=\"n\">c</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">,</span><span class=\"n\">t</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">)</span>\n<span class=\"w\">   </span><span class=\"o\">--&gt;</span><span class=\"w\"> </span><span class=\"n\">entrar</span><span class=\"p\">(</span><span class=\"mh\">0</span><span class=\"p\">)</span>\n<span class=\"n\">passo</span><span class=\"w\"> </span><span class=\"mh\">3</span><span class=\"o\">:</span><span class=\"w\"> </span><span class=\"n\">P0</span><span class=\"p\">(</span><span class=\"n\">w</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">,</span><span class=\"n\">c</span><span class=\"o\">=</span><span class=\"mh\">1</span><span class=\"p\">,</span><span class=\"n\">t</span><span class=\"o\">=</span><span class=\"mh\">1</span><span class=\"p\">)</span><span class=\"w\"> </span><span class=\"o\">|</span><span class=\"w\"> </span><span class=\"n\">P1</span><span class=\"p\">(</span><span class=\"n\">w</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">,</span><span class=\"n\">c</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">,</span><span class=\"n\">t</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">)</span><span class=\"w\"> </span><span class=\"o\">|</span><span class=\"w\"> </span><span class=\"n\">P2</span><span class=\"p\">(</span><span class=\"n\">w</span><span class=\"o\">=</span><span class=\"mh\">1</span><span class=\"p\">,</span><span class=\"n\">c</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">,</span><span class=\"n\">t</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">)</span>\n<span class=\"w\">   </span><span class=\"o\">--&gt;</span><span class=\"w\"> </span><span class=\"n\">regenerar</span><span class=\"p\">(</span><span class=\"mh\">2</span><span class=\"p\">)</span>\n<span class=\"n\">passo</span><span class=\"w\"> </span><span class=\"mh\">4</span><span class=\"o\">:</span><span class=\"w\"> </span><span class=\"n\">P0</span><span class=\"p\">(</span><span class=\"n\">w</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">,</span><span class=\"n\">c</span><span class=\"o\">=</span><span class=\"mh\">1</span><span class=\"p\">,</span><span class=\"n\">t</span><span class=\"o\">=</span><span class=\"mh\">1</span><span class=\"p\">)</span><span class=\"w\"> </span><span class=\"o\">|</span><span class=\"w\"> </span><span class=\"n\">P1</span><span class=\"p\">(</span><span class=\"n\">w</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">,</span><span class=\"n\">c</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">,</span><span class=\"n\">t</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">)</span><span class=\"w\"> </span><span class=\"o\">|</span><span class=\"w\"> </span><span class=\"n\">P2</span><span class=\"p\">(</span><span class=\"n\">w</span><span class=\"o\">=</span><span class=\"mh\">1</span><span class=\"p\">,</span><span class=\"n\">c</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">,</span><span class=\"n\">t</span><span class=\"o\">=</span><span class=\"mh\">1</span><span class=\"p\">)</span>\n<span class=\"w\">   </span><span class=\"o\">--&gt;</span><span class=\"w\"> </span><span class=\"n\">entrar</span><span class=\"p\">(</span><span class=\"mh\">2</span><span class=\"p\">)</span>\n<span class=\"n\">passo</span><span class=\"w\"> </span><span class=\"mh\">5</span><span class=\"o\">:</span><span class=\"w\"> </span><span class=\"n\">P0</span><span class=\"p\">(</span><span class=\"n\">w</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">,</span><span class=\"n\">c</span><span class=\"o\">=</span><span class=\"mh\">1</span><span class=\"p\">,</span><span class=\"n\">t</span><span class=\"o\">=</span><span class=\"mh\">1</span><span class=\"p\">)</span><span class=\"w\"> </span><span class=\"o\">|</span><span class=\"w\"> </span><span class=\"n\">P1</span><span class=\"p\">(</span><span class=\"n\">w</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">,</span><span class=\"n\">c</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">,</span><span class=\"n\">t</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">)</span><span class=\"w\"> </span><span class=\"o\">|</span><span class=\"w\"> </span><span class=\"n\">P2</span><span class=\"p\">(</span><span class=\"n\">w</span><span class=\"o\">=</span><span class=\"mh\">0</span><span class=\"p\">,</span><span class=\"n\">c</span><span class=\"o\">=</span><span class=\"mh\">1</span><span class=\"p\">,</span><span class=\"n\">t</span><span class=\"o\">=</span><span class=\"mh\">1</span><span class=\"p\">)</span>\n</code></pre></div></li>\n</ul></span><span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"5-comparacao-para-n-crescente\">5. Compara\u00e7\u00e3o para <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex> crescente</h3></span><marimo-ui-element object-id='wsIy-0' random-id='017eceef-ed07-b69d-62bc-835de78e24eb'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;N&#92;&quot;:2,&#92;&quot;PDR&#92;&quot;:&#92;&quot;sat (0.209s, tam=129)&#92;&quot;,&#92;&quot;Interp_CHC&#92;&quot;:&#92;&quot;unknown (0.011s, it=25, tam=0)&#92;&quot;,&#92;&quot;Spacer&#92;&quot;:&#92;&quot;sat (0.069s, tam=4)&#92;&quot;},{&#92;&quot;N&#92;&quot;:3,&#92;&quot;PDR&#92;&quot;:&#92;&quot;sat (0.628s, tam=331)&#92;&quot;,&#92;&quot;Interp_CHC&#92;&quot;:&#92;&quot;unknown (0.012s, it=25, tam=0)&#92;&quot;,&#92;&quot;Spacer&#92;&quot;:&#92;&quot;sat (0.149s, tam=4)&#92;&quot;},{&#92;&quot;N&#92;&quot;:4,&#92;&quot;PDR&#92;&quot;:&#92;&quot;sat (1.482s, tam=456)&#92;&quot;,&#92;&quot;Interp_CHC&#92;&quot;:&#92;&quot;unknown (0.016s, it=25, tam=0)&#92;&quot;,&#92;&quot;Spacer&#92;&quot;:&#92;&quot;sat (0.251s, tam=4)&#92;&quot;}]&quot;' data-total-rows='3' data-total-columns='4' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-show-filters='false' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element></div>"
+            "text/plain": ""
           }
         }
       ],
       "console": []
     },
     {
-      "id": "iRru",
-      "code_hash": "84f727e8c7f90dbd759b66469b4750a9",
+      "id": "HrXr",
+      "code_hash": "d2583699da105bb1c3527384dd2dea67",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"nota-sobre-os-resultados-e-interpolanteschcs\">Nota sobre os resultados e <code>Interpolantes/CHCs</code></h3>\n<ul>\n<li><strong>PDR e Spacer:</strong> provam a seguran\u00e7a (<code>sat</code>) para <marimo-tex class=\"arithmatex\">||(N=2, 3, 4||)</marimo-tex> com invariante verificado no PDR (<code>True</code>), e o PDR deteta <code>unsat</code> na variante com <code>regenerar</code>.</li>\n<li><strong>BMC na variante:</strong> encontra um contra-exemplo concreto em 5 passos com a sequ\u00eancia de regras executadas at\u00e9 \u00e0 viola\u00e7\u00e3o da exclus\u00e3o m\u00fatua.</li>\n<li><strong>Interpolantes/CHCs (<code>unknown</code>):</strong> o ciclo com <code>SolverFor(\"HORN\")</code> devolve <code>unknown</code> nos testes realizados porque o motor HORN do Z3 n\u00e3o fecha um invariante indutivo neste esquema de refinamento booleano (mantendo o resultado <code>unknown</code> em vez de for\u00e7ar ou inventar um invariante n\u00e3o verificado).</li>\n</ul></span>"
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RvCL",
+      "code_hash": "ee212561e7237fbce8d0414949c6ea84",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"11-propriedades-estruturais-verificadas-com-z3-n-3\">1.1 Propriedades estruturais (verificadas com Z3, N = 3)</h3>\n<span class=\"paragraph\">Estado inicial: <code>And(Not(w0),\n    Not(w1),\n    Not(w2),\n    Not(c0),\n    Not(c1),\n    Not(c2),\n    t0,\n    Not(t1),\n    Not(t2))</code><br />\nErro: <code>Or(And(c0, c1), And(c0, c2), And(c1, c2))</code></span>\n<span class=\"paragraph\"><strong>Sistema original</strong>:</span></span><marimo-ui-element object-id='RvCL-0' random-id='b1dd231c-f880-5917-3429-3965fbd78012'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;propriedade&#92;&quot;:&#92;&quot;apenas uma regra por passo (regras duas a duas disjuntas)&#92;&quot;,&#92;&quot;resultado&#92;&quot;:&#92;&quot;provada (unsat)&#92;&quot;},{&#92;&quot;propriedade&#92;&quot;:&#92;&quot;cada regra s\u00f3 altera w_i, c_i, t_i e t_(i+1)&#92;&quot;,&#92;&quot;resultado&#92;&quot;:&#92;&quot;provada (unsat)&#92;&quot;},{&#92;&quot;propriedade&#92;&quot;:&#92;&quot;o testemunho s\u00f3 muda por sair/passar&#92;&quot;,&#92;&quot;resultado&#92;&quot;:&#92;&quot;provada (unsat)&#92;&quot;},{&#92;&quot;propriedade&#92;&quot;:&#92;&quot;testemunho nem duplicado nem perdido (exatamente um, c_i\u2192t_i, w/c exclusivos: invariante indutivo)&#92;&quot;,&#92;&quot;resultado&#92;&quot;:&#92;&quot;provada (unsat)&#92;&quot;}]&quot;' data-total-rows='4' data-total-columns='2' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-show-filters='false' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element><span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Variante com regenera\u00e7\u00e3o</strong> (as duas \u00faltimas linhas <strong>devem</strong> falhar: o testemunho deixa de ser conservado):</span></span><marimo-ui-element object-id='RvCL-1' random-id='a6148f2f-92f0-a112-deeb-0f2af2156558'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;propriedade&#92;&quot;:&#92;&quot;apenas uma regra por passo (regras duas a duas disjuntas)&#92;&quot;,&#92;&quot;resultado&#92;&quot;:&#92;&quot;provada (unsat)&#92;&quot;},{&#92;&quot;propriedade&#92;&quot;:&#92;&quot;cada regra s\u00f3 altera w_i, c_i, t_i e t_(i+1)&#92;&quot;,&#92;&quot;resultado&#92;&quot;:&#92;&quot;provada (unsat)&#92;&quot;},{&#92;&quot;propriedade&#92;&quot;:&#92;&quot;o testemunho s\u00f3 muda por sair/passar&#92;&quot;,&#92;&quot;resultado&#92;&quot;:&#92;&quot;N\u00c3O provada&#92;&quot;},{&#92;&quot;propriedade&#92;&quot;:&#92;&quot;testemunho nem duplicado nem perdido (exatamente um, c_i\u2192t_i, w/c exclusivos: invariante indutivo)&#92;&quot;,&#92;&quot;resultado&#92;&quot;:&#92;&quot;N\u00c3O provada&#92;&quot;}]&quot;' data-total-rows='4' data-total-columns='2' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-show-filters='false' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "uaos",
+      "code_hash": "9670b520f09d68b4d2e4ce6e0e8b974d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"2-k-inducao\">2. <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>-indu\u00e7\u00e3o</h2>\n<ul>\n<li><strong>Caso base:</strong> nenhum tra\u00e7o de <marimo-tex class=\"arithmatex\">||(0,\\dots,k-1||)</marimo-tex> passos a partir de <marimo-tex class=\"arithmatex\">||(\\mathit{Init}||)</marimo-tex> viola <marimo-tex class=\"arithmatex\">||(P||)</marimo-tex> (BMC incremental).\n  Se for <code>sat</code>, h\u00e1 um <strong>erro real</strong>.</li>\n<li><strong>Passo:</strong> <marimo-tex class=\"arithmatex\">||(P(s_0) \\wedge T(s_0,s_1) \\wedge \\dots \\wedge P(s_{k-1}) \\wedge T(s_{k-1},s_k) \\wedge \\neg P(s_k)||)</marimo-tex>\n  tem de ser <code>unsat</code>. Os estados s\u00e3o <strong>arbitr\u00e1rios</strong>: <marimo-tex class=\"arithmatex\">||(s_0||)</marimo-tex> n\u00e3o tem de ser alcan\u00e7\u00e1vel.</li>\n</ul>\n<span class=\"paragraph\"><code>P</code> s\u00f3 fica provada se base <strong>e</strong> passo forem <code>unsat</code>. Passo <code>sat</code> com base <code>unsat</code> \u00e9 <strong>inconclusivo</strong>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "HeRD",
+      "code_hash": "02512047a80d1f8994333ee2d0fee991",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "mKiT",
+      "code_hash": "849ed911aec81f8df7697eeaff7ae07a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ULFc",
+      "code_hash": "a4269319bba3ff91f129abb71077bfa2",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"21-seguranca-do-anel-n-3-por-k-inducao\">2.1 Seguran\u00e7a do anel (N = 3) por <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>-indu\u00e7\u00e3o</h3></span><marimo-ui-element object-id='ULFc-0' random-id='e7b51bfe-48b2-6d6d-68b7-fa0b1d5fb830'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;k&#92;&quot;:1,&#92;&quot;caso base&#92;&quot;:&#92;&quot;unsat&#92;&quot;,&#92;&quot;passo indutivo&#92;&quot;:&#92;&quot;sat&#92;&quot;,&#92;&quot;conclus\u00e3o&#92;&quot;:&#92;&quot;passo falha: inconclusivo&#92;&quot;},{&#92;&quot;k&#92;&quot;:2,&#92;&quot;caso base&#92;&quot;:&#92;&quot;unsat&#92;&quot;,&#92;&quot;passo indutivo&#92;&quot;:&#92;&quot;sat&#92;&quot;,&#92;&quot;conclus\u00e3o&#92;&quot;:&#92;&quot;passo falha: inconclusivo&#92;&quot;},{&#92;&quot;k&#92;&quot;:3,&#92;&quot;caso base&#92;&quot;:&#92;&quot;unsat&#92;&quot;,&#92;&quot;passo indutivo&#92;&quot;:&#92;&quot;sat&#92;&quot;,&#92;&quot;conclus\u00e3o&#92;&quot;:&#92;&quot;passo falha: inconclusivo&#92;&quot;},{&#92;&quot;k&#92;&quot;:4,&#92;&quot;caso base&#92;&quot;:&#92;&quot;unsat&#92;&quot;,&#92;&quot;passo indutivo&#92;&quot;:&#92;&quot;sat&#92;&quot;,&#92;&quot;conclus\u00e3o&#92;&quot;:&#92;&quot;passo falha: inconclusivo&#92;&quot;},{&#92;&quot;k&#92;&quot;:5,&#92;&quot;caso base&#92;&quot;:&#92;&quot;unsat&#92;&quot;,&#92;&quot;passo indutivo&#92;&quot;:&#92;&quot;sat&#92;&quot;,&#92;&quot;conclus\u00e3o&#92;&quot;:&#92;&quot;passo falha: inconclusivo&#92;&quot;},{&#92;&quot;k&#92;&quot;:6,&#92;&quot;caso base&#92;&quot;:&#92;&quot;unsat&#92;&quot;,&#92;&quot;passo indutivo&#92;&quot;:&#92;&quot;sat&#92;&quot;,&#92;&quot;conclus\u00e3o&#92;&quot;:&#92;&quot;passo falha: inconclusivo&#92;&quot;}]&quot;' data-total-rows='6' data-total-columns='4' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-show-filters='false' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "IDnZ",
+      "code_hash": "a2beb997b61bbda1e02ff602a7839a7b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"22-contraexemplo-do-passo-indutivo-k-1\">2.2 Contraexemplo do passo indutivo (<marimo-tex class=\"arithmatex\">||(k = 1||)</marimo-tex>)</h3>\n<span class=\"paragraph\"><code>P_i[wct]</code>: vari\u00e1veis verdadeiras do processo <marimo-tex class=\"arithmatex\">||(i||)</marimo-tex> (<code>w</code> espera, <code>c</code> sec\u00e7\u00e3o cr\u00edtica, <code>t</code> testemunho).</span>\n<div class=\"language-text codehilite\"><pre><span></span><code>s0: P0[-c-] \u2192 P1[w-t] \u2192 P2[w--] \u21ba\n    testemunhos: 1 | na SC sem testemunho: [&#39;P0&#39;] | satisfaz Inv: N\u00c3O\n    \u2514\u2500 entrar(1)\ns1: P0[-c-] \u2192 P1[-ct] \u2192 P2[w--] \u21ba\n    testemunhos: 1 | na SC sem testemunho: [&#39;P0&#39;] | satisfaz Inv: N\u00c3O\n</code></pre></div>\n<span class=\"paragraph\"><strong>Porque n\u00e3o \u00e9 acess\u00edvel.</strong> O invariante estrutural <marimo-tex class=\"arithmatex\">||(\\mathit{Inv}||)</marimo-tex> (exatamente um testemunho, <marimo-tex class=\"arithmatex\">||(c_i \\to t_i||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(w_i||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||(c_i||)</marimo-tex> exclusivos) foi verificado \u00e0 parte: Init \u21d2 Inv <code>unsat</code>, Inv \u2227 T \u21d2 Inv' <code>unsat</code> (<code>unsat</code> = provado) \u2192 <strong>\u00e9 um invariante indutivo</strong>. Como <marimo-tex class=\"arithmatex\">||(s_0||)</marimo-tex> <strong>viola</strong> <marimo-tex class=\"arithmatex\">||(\\mathit{Inv}||)</marimo-tex>, n\u00e3o \u00e9 alcan\u00e7\u00e1vel a partir de <marimo-tex class=\"arithmatex\">||(\\mathit{Init}||)</marimo-tex>: o contraexemplo nasce de um estado imposs\u00edvel (por exemplo, dois testemunhos ou algu\u00e9m na sec\u00e7\u00e3o cr\u00edtica sem testemunho). Isto \u00e9 uma <strong>falha do passo indutivo</strong>, n\u00e3o um erro do sistema: um erro real faria a base <code>sat</code>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "fQin",
+      "code_hash": "92f040c3e2728309586d6cd92fae0ea1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"23-propriedade-reforcada\">2.3 Propriedade refor\u00e7ada</h3>\n<span class=\"paragraph\"><marimo-tex class=\"arithmatex\">||(P \\wedge \\mathit{Inv}||)</marimo-tex> por <marimo-tex class=\"arithmatex\">||(1||)</marimo-tex>-indu\u00e7\u00e3o: base <code>unsat</code>, passo <code>unsat</code> \u2192 <strong>PROVADA</strong>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vsPW",
+      "code_hash": "1c460ca0a92c19c47bf82033510d895d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"3-pdr-interpolantes-e-spacer\">3. PDR, interpolantes e Spacer</h2>\n<h3 id=\"31-pdr-o-pdr_liapy-do-professor-sem-alteracoes\">3.1 PDR: o <code>pdr_lia.py</code> do professor, sem altera\u00e7\u00f5es</h3>\n<span class=\"paragraph\">O ficheiro do professor \u00e9 <strong>importado e executado tal como est\u00e1</strong> (<code>pdr_lia.app.run()</code>); <code>PDR</code>, <code>e_modelo</code> e\n<code>concretiza</code> v\u00eam dele. O c\u00f3digo s\u00f3 trabalha com CHC's <em>lineares sobre inteiros</em> (<code>CFA</code> com vari\u00e1veis <code>Int</code>),\npor isso a adapta\u00e7\u00e3o est\u00e1 <strong>na entrada</strong>, e n\u00e3o no algoritmo:</span>\n<ul>\n<li>cada booleano <marimo-tex class=\"arithmatex\">||(b||)</marimo-tex> passa a um inteiro <marimo-tex class=\"arithmatex\">||(y \\in \\{0,1\\}||)</marimo-tex>, com <marimo-tex class=\"arithmatex\">||(b \\leftrightarrow (y = 1)||)</marimo-tex>, e as rela\u00e7\u00f5es <marimo-tex class=\"arithmatex\">||(\\tau||)</marimo-tex>\n  incluem a restri\u00e7\u00e3o de dom\u00ednio <marimo-tex class=\"arithmatex\">||(y, y' \\in \\{0,1\\}||)</marimo-tex>;</li>\n<li>o anel \u00e9 um CFA de tr\u00eas locais: <code>system \u2192 anel</code> (<marimo-tex class=\"arithmatex\">||(\\mathit{Init}(Y')||)</marimo-tex>), <code>anel \u2192 anel</code> (<marimo-tex class=\"arithmatex\">||(T||)</marimo-tex>) e\n  <code>anel \u2192 error</code> (<marimo-tex class=\"arithmatex\">||(\\mathit{Erro}(Y) \\wedge Y' = Y||)</marimo-tex>);</li>\n<li>o invariante do local <code>anel</code> (inteiros) \u00e9 traduzido de volta para booleanos, e verificado <strong>de duas formas</strong>:\n  com o <code>e_modelo</code> do professor (sobre o CFA) e com as tr\u00eas consultas sobre o SFOTS booleano.</li>\n</ul>\n<span class=\"paragraph\">O PDR do professor s\u00f3 limita o n\u00famero de obriga\u00e7\u00f5es (<code>max_passos</code>), n\u00e3o o tempo. Para medir <em>timeouts</em> usa-se\numa <strong>subclasse</strong> que s\u00f3 acrescenta uma verifica\u00e7\u00e3o de prazo antes de cada consulta SMT\n(<code>tem_predecessor</code>); tudo o resto \u00e9 herdado, e o c\u00f3digo original n\u00e3o \u00e9 tocado. Os valores por omiss\u00e3o do\noriginal (<code>max_N=10</code>, <code>max_passos=300</code>) s\u00e3o pequenos para o anel e passam a ser argumentos maiores.</span>\n<span class=\"paragraph\"><strong>Limita\u00e7\u00f5es.</strong> \u00c9 um PDR did\u00e1tico: MBP linear sobre inteiros, sem indu\u00e7\u00e3o relativa nem <em>lifting</em>. Pode esgotar\no tempo para <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex> moderado (<code>desconhecido</code>, nunca uma prova).</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nLNj",
+      "code_hash": "785636dfa569a148bb33b48627c3fdbc",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MANw",
+      "code_hash": "42cbbc0120d481be72ffc08b7890f4c2",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "UAat",
+      "code_hash": "87fc20ce28196525abf047518a185937",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "rwGN",
+      "code_hash": "d1207d25757837367f59c430c1cdf528",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nJzW",
+      "code_hash": "8ca6dbe91fd6d4af2620ab76eb4b8051",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"32-interpolantes-e-invariantes-interpolantes-via-chcs\">3.2 Interpolantes e invariantes (interpolantes via CHC's)</h3>\n<blockquote>\n<span class=\"paragraph\"><strong>Limita\u00e7\u00e3o.</strong> O c\u00f3digo da 1.\u00aa parte do trabalho n\u00e3o foi fornecido. Isto \u00e9 uma <strong>decis\u00e3o minha</strong>: o algoritmo\nde McMillan com cada interpolante calculado como solu\u00e7\u00e3o de CHC's. Se o da 1.\u00aa parte for diferente, adapte\n<code>imc</code>. <strong>N\u00e3o \u00e9 o PDR</strong>: n\u00e3o h\u00e1 frames nem bloqueio de cubos. Trabalha diretamente sobre o SFOTS booleano.</span>\n</blockquote>\n<span class=\"paragraph\">Para <marimo-tex class=\"arithmatex\">||(k = 1, 2, \\dots||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||(R = \\mathit{Init}||)</marimo-tex>: <marimo-tex class=\"arithmatex\">||(A = R(s_0) \\wedge T(s_0,s_1)||)</marimo-tex> e\n<marimo-tex class=\"arithmatex\">||(B = \\bigwedge_{j=1}^{k-1}(T \\vee \\mathrm{id})(s_j,s_{j+1}) \\wedge \\bigvee_{j=1}^{k}\\mathit{Erro}(s_j)||)</marimo-tex>.</span>\n<ul>\n<li><marimo-tex class=\"arithmatex\">||(A \\wedge B||)</marimo-tex> <code>sat</code> com <marimo-tex class=\"arithmatex\">||(R=\\mathit{Init}||)</marimo-tex>: <strong>erro real</strong> (tra\u00e7o validado); com <marimo-tex class=\"arithmatex\">||(R \\ne \\mathit{Init}||)</marimo-tex>: esp\u00fario, <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>+1.</li>\n<li><code>unsat</code>: o interpolante <marimo-tex class=\"arithmatex\">||(I(s_1)||)</marimo-tex> \u00e9 a solu\u00e7\u00e3o das CHC's <marimo-tex class=\"arithmatex\">||(A \\to \\mathit{Itp}(s_1)||)</marimo-tex> e\n  <marimo-tex class=\"arithmatex\">||(\\mathit{Itp}(s_1) \\wedge B \\to \\mathtt{False}||)</marimo-tex> (resolvidas pelo Spacer).</li>\n<li><marimo-tex class=\"arithmatex\">||(I \\Rightarrow R||)</marimo-tex>: <marimo-tex class=\"arithmatex\">||(R||)</marimo-tex> \u00e9 invariante indutivo. Sen\u00e3o <marimo-tex class=\"arithmatex\">||(R := R \\vee I||)</marimo-tex>.</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "kOyg",
+      "code_hash": "216a70e62592b19ef8dd1cd70ccd9f56",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Orcn",
+      "code_hash": "e5ede8bb5f209644dd42ca5f7334e80d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "zKqi",
+      "code_hash": "0b62914e7c8df9c601662e3192007813",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "OLmQ",
+      "code_hash": "86805ca1cd17555cd4ea491e91bf6afd",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"33-sistema-original-n-3-esperado-seguro\">3.3 Sistema original, N = 3 (esperado: <code>seguro</code>)</h3>\n<span class=\"paragraph\">Cada invariante \u00e9 verificado <strong>sobre o SFOTS</strong> com tr\u00eas consultas (<code>unsat</code> = condi\u00e7\u00e3o provada); no PDR e no Spacer verifica-se tamb\u00e9m com o <code>e_modelo</code> do professor sobre o CFA. <code>desconhecido</code> = limite esgotado; nunca \u00e9 prova.</span></span><marimo-ui-element object-id='OLmQ-0' random-id='cbdb0767-eb14-52f5-6ba7-66e06d00227f'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;N&#92;&quot;:3,&#92;&quot;algoritmo&#92;&quot;:&#92;&quot;PDR&#92;&quot;,&#92;&quot;resultado&#92;&quot;:&#92;&quot;desconhecido&#92;&quot;,&#92;&quot;tempo (s)&#92;&quot;:20.008,&#92;&quot;itera\u00e7\u00f5es&#92;&quot;:&#92;&quot;4 frames / 97 obriga\u00e7\u00f5es&#92;&quot;,&#92;&quot;invariante: n\u00f3s&#92;&quot;:null,&#92;&quot;invariante: conjuntos&#92;&quot;:null,&#92;&quot;invariante verificado (SFOTS)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;,&#92;&quot;e_modelo (CFA do professor)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;,&#92;&quot;tra\u00e7o (passos)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;},{&#92;&quot;N&#92;&quot;:3,&#92;&quot;algoritmo&#92;&quot;:&#92;&quot;Interpolantes (CHC)&#92;&quot;,&#92;&quot;resultado&#92;&quot;:&#92;&quot;desconhecido&#92;&quot;,&#92;&quot;tempo (s)&#92;&quot;:0.122,&#92;&quot;itera\u00e7\u00f5es&#92;&quot;:&#92;&quot;3 interpolantes (k=1)&#92;&quot;,&#92;&quot;invariante: n\u00f3s&#92;&quot;:null,&#92;&quot;invariante: conjuntos&#92;&quot;:null,&#92;&quot;invariante verificado (SFOTS)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;,&#92;&quot;e_modelo (CFA do professor)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;,&#92;&quot;tra\u00e7o (passos)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;},{&#92;&quot;N&#92;&quot;:3,&#92;&quot;algoritmo&#92;&quot;:&#92;&quot;Spacer&#92;&quot;,&#92;&quot;resultado&#92;&quot;:&#92;&quot;seguro&#92;&quot;,&#92;&quot;tempo (s)&#92;&quot;:0.618,&#92;&quot;itera\u00e7\u00f5es&#92;&quot;:&#92;&quot;profundidade 4&#92;&quot;,&#92;&quot;invariante: n\u00f3s&#92;&quot;:25,&#92;&quot;invariante: conjuntos&#92;&quot;:8,&#92;&quot;invariante verificado (SFOTS)&#92;&quot;:&#92;&quot;sim&#92;&quot;,&#92;&quot;e_modelo (CFA do professor)&#92;&quot;:&#92;&quot;sim&#92;&quot;,&#92;&quot;tra\u00e7o (passos)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;}]&quot;' data-total-rows='3' data-total-columns='10' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-show-filters='false' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element><marimo-accordion data-labels='[&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eSpacer \u2014 invariante extra\u00eddo (verifica\u00e7\u00e3o no SFOTS: Init\u21d2Inv &#92;u003ccode&#92;u003eunsat&#92;u003c/code&#92;u003e, Inv\u2227T\u21d2Inv&#x27; &#92;u003ccode&#92;u003eunsat&#92;u003c/code&#92;u003e, Inv\u21d2\u00acErro &#92;u003ccode&#92;u003eunsat&#92;u003c/code&#92;u003e)&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;]' data-multiple='false'><div><span class=\"markdown prose dark:prose-invert contents\"><div class=\"language-text codehilite\"><pre><span></span><code>And(Or(Not(t1), Not(t2)),\n    Or(Not(c2), Not(t0)),\n    Or(Not(c0), Not(w0)),\n    Or(Not(t0), Not(t2)),\n    Or(Not(t0), Not(t1)),\n    Or(Not(c0), Not(w0 == t0)),\n    Or(Not(c1), t1),\n    Or(Not(c2), Not(t1)))\n</code></pre></div></span></div></marimo-accordion></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "LniO",
+      "code_hash": "93b90ed087f8bc547d4a5e15d33579ac",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"4-variante-com-regeneracao-do-testemunho\">4. Variante com regenera\u00e7\u00e3o do testemunho</h2>\n<span class=\"paragraph\"><code>regenerar(i)</code>: um processo <strong>\u00e0 espera e sem testemunho</strong> passa a t\u00ea-lo (<marimo-tex class=\"arithmatex\">||(t_i'||)</marimo-tex>); o resto fica igual.\nO testemunho existente n\u00e3o \u00e9 retirado a ningu\u00e9m, por isso pode passar a haver dois.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "zFlV",
+      "code_hash": "0e2820e8738a26735efde58981bfc569",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZcOG",
+      "code_hash": "3b50fa483844aefcef9a9827fdaaf0a3",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"41-bmc-sobre-a-variante-n-3\">4.1 BMC sobre a variante (N = 3)</h3>\n<span class=\"paragraph\">Menor tra\u00e7o at\u00e9 ao erro: <strong>5 passos</strong>; tra\u00e7o validado passo a passo: <strong>sim</strong>.</span>\n<div class=\"language-verilog codehilite\"><pre><span></span><code><span class=\"n\">estado</span><span class=\"w\"> </span><span class=\"mh\">0</span><span class=\"o\">:</span><span class=\"w\"> </span><span class=\"n\">P0</span><span class=\"p\">[</span><span class=\"o\">--</span><span class=\"n\">t</span><span class=\"p\">]</span><span class=\"w\"> </span><span class=\"err\">\u2192</span><span class=\"w\"> </span><span class=\"n\">P1</span><span class=\"p\">[</span><span class=\"o\">---</span><span class=\"p\">]</span><span class=\"w\"> </span><span class=\"err\">\u2192</span><span class=\"w\"> </span><span class=\"n\">P2</span><span class=\"p\">[</span><span class=\"o\">---</span><span class=\"p\">]</span><span class=\"w\"> </span><span class=\"err\">\u21ba</span>\n<span class=\"w\">   </span><span class=\"err\">\u2514\u2500</span><span class=\"w\"> </span><span class=\"n\">pedir</span><span class=\"p\">(</span><span class=\"mh\">1</span><span class=\"p\">)</span>\n<span class=\"n\">estado</span><span class=\"w\"> </span><span class=\"mh\">1</span><span class=\"o\">:</span><span class=\"w\"> </span><span class=\"n\">P0</span><span class=\"p\">[</span><span class=\"o\">--</span><span class=\"n\">t</span><span class=\"p\">]</span><span class=\"w\"> </span><span class=\"err\">\u2192</span><span class=\"w\"> </span><span class=\"n\">P1</span><span class=\"p\">[</span><span class=\"n\">w</span><span class=\"o\">--</span><span class=\"p\">]</span><span class=\"w\"> </span><span class=\"err\">\u2192</span><span class=\"w\"> </span><span class=\"n\">P2</span><span class=\"p\">[</span><span class=\"o\">---</span><span class=\"p\">]</span><span class=\"w\"> </span><span class=\"err\">\u21ba</span>\n<span class=\"w\">   </span><span class=\"err\">\u2514\u2500</span><span class=\"w\"> </span><span class=\"n\">regenerar</span><span class=\"p\">(</span><span class=\"mh\">1</span><span class=\"p\">)</span>\n<span class=\"n\">estado</span><span class=\"w\"> </span><span class=\"mh\">2</span><span class=\"o\">:</span><span class=\"w\"> </span><span class=\"n\">P0</span><span class=\"p\">[</span><span class=\"o\">--</span><span class=\"n\">t</span><span class=\"p\">]</span><span class=\"w\"> </span><span class=\"err\">\u2192</span><span class=\"w\"> </span><span class=\"n\">P1</span><span class=\"p\">[</span><span class=\"n\">w</span><span class=\"o\">-</span><span class=\"n\">t</span><span class=\"p\">]</span><span class=\"w\"> </span><span class=\"err\">\u2192</span><span class=\"w\"> </span><span class=\"n\">P2</span><span class=\"p\">[</span><span class=\"o\">---</span><span class=\"p\">]</span><span class=\"w\"> </span><span class=\"err\">\u21ba</span>\n<span class=\"w\">   </span><span class=\"err\">\u2514\u2500</span><span class=\"w\"> </span><span class=\"n\">entrar</span><span class=\"p\">(</span><span class=\"mh\">1</span><span class=\"p\">)</span>\n<span class=\"n\">estado</span><span class=\"w\"> </span><span class=\"mh\">3</span><span class=\"o\">:</span><span class=\"w\"> </span><span class=\"n\">P0</span><span class=\"p\">[</span><span class=\"o\">--</span><span class=\"n\">t</span><span class=\"p\">]</span><span class=\"w\"> </span><span class=\"err\">\u2192</span><span class=\"w\"> </span><span class=\"n\">P1</span><span class=\"p\">[</span><span class=\"o\">-</span><span class=\"n\">ct</span><span class=\"p\">]</span><span class=\"w\"> </span><span class=\"err\">\u2192</span><span class=\"w\"> </span><span class=\"n\">P2</span><span class=\"p\">[</span><span class=\"o\">---</span><span class=\"p\">]</span><span class=\"w\"> </span><span class=\"err\">\u21ba</span>\n<span class=\"w\">   </span><span class=\"err\">\u2514\u2500</span><span class=\"w\"> </span><span class=\"n\">pedir</span><span class=\"p\">(</span><span class=\"mh\">0</span><span class=\"p\">)</span>\n<span class=\"n\">estado</span><span class=\"w\"> </span><span class=\"mh\">4</span><span class=\"o\">:</span><span class=\"w\"> </span><span class=\"n\">P0</span><span class=\"p\">[</span><span class=\"n\">w</span><span class=\"o\">-</span><span class=\"n\">t</span><span class=\"p\">]</span><span class=\"w\"> </span><span class=\"err\">\u2192</span><span class=\"w\"> </span><span class=\"n\">P1</span><span class=\"p\">[</span><span class=\"o\">-</span><span class=\"n\">ct</span><span class=\"p\">]</span><span class=\"w\"> </span><span class=\"err\">\u2192</span><span class=\"w\"> </span><span class=\"n\">P2</span><span class=\"p\">[</span><span class=\"o\">---</span><span class=\"p\">]</span><span class=\"w\"> </span><span class=\"err\">\u21ba</span>\n<span class=\"w\">   </span><span class=\"err\">\u2514\u2500</span><span class=\"w\"> </span><span class=\"n\">entrar</span><span class=\"p\">(</span><span class=\"mh\">0</span><span class=\"p\">)</span>\n<span class=\"n\">estado</span><span class=\"w\"> </span><span class=\"mh\">5</span><span class=\"o\">:</span><span class=\"w\"> </span><span class=\"n\">P0</span><span class=\"p\">[</span><span class=\"o\">-</span><span class=\"n\">ct</span><span class=\"p\">]</span><span class=\"w\"> </span><span class=\"err\">\u2192</span><span class=\"w\"> </span><span class=\"n\">P1</span><span class=\"p\">[</span><span class=\"o\">-</span><span class=\"n\">ct</span><span class=\"p\">]</span><span class=\"w\"> </span><span class=\"err\">\u2192</span><span class=\"w\"> </span><span class=\"n\">P2</span><span class=\"p\">[</span><span class=\"o\">---</span><span class=\"p\">]</span><span class=\"w\"> </span><span class=\"err\">\u21ba</span>\n</code></pre></div>\n<span class=\"paragraph\">Regras executadas: <code>pedir(1)</code>, <code>regenerar(1)</code>, <code>entrar(1)</code>, <code>pedir(0)</code>, <code>entrar(0)</code>. No estado 2 passa a haver mais de um testemunho (criado por <code>regenerar(1)</code>). No fim est\u00e3o na sec\u00e7\u00e3o cr\u00edtica P0, P1: a exclus\u00e3o m\u00fatua \u00e9 violada.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PrYC",
+      "code_hash": "b2d5a1a27264cf9ba5c5ee3ccbc722cf",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "DAPy",
+      "code_hash": "e6e7865ac3a02913d00b47b042a4d6d7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"42-pdr-interpolantes-e-spacer-sobre-a-variante-esperado-inseguro\">4.2 PDR, interpolantes e Spacer sobre a variante (esperado: <code>inseguro</code>)</h3>\n<span class=\"paragraph\">O resultado \u00e9 o real desta execu\u00e7\u00e3o. <code>desconhecido</code> = limite esgotado, <strong>n\u00e3o</strong> significa seguro. O Spacer s\u00f3 decide: o tra\u00e7o vem do BMC. O tra\u00e7o do PDR vem do caminho do contra-exemplo (<code>concretiza</code> do professor) e o dos interpolantes do caso <marimo-tex class=\"arithmatex\">||(A \\wedge B||)</marimo-tex> <code>sat</code> com <marimo-tex class=\"arithmatex\">||(R = \\mathit{Init}||)</marimo-tex>.</span></span><marimo-ui-element object-id='DAPy-0' random-id='2d12c2e6-dfe1-c9cd-e0e1-72f3d01d5f7d'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;N&#92;&quot;:3,&#92;&quot;algoritmo&#92;&quot;:&#92;&quot;PDR&#92;&quot;,&#92;&quot;resultado&#92;&quot;:&#92;&quot;desconhecido&#92;&quot;,&#92;&quot;tempo (s)&#92;&quot;:20.036,&#92;&quot;itera\u00e7\u00f5es&#92;&quot;:&#92;&quot;4 frames / 95 obriga\u00e7\u00f5es&#92;&quot;,&#92;&quot;invariante: n\u00f3s&#92;&quot;:null,&#92;&quot;invariante: conjuntos&#92;&quot;:null,&#92;&quot;invariante verificado (SFOTS)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;,&#92;&quot;e_modelo (CFA do professor)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;,&#92;&quot;tra\u00e7o (passos)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;},{&#92;&quot;N&#92;&quot;:3,&#92;&quot;algoritmo&#92;&quot;:&#92;&quot;Interpolantes (CHC)&#92;&quot;,&#92;&quot;resultado&#92;&quot;:&#92;&quot;desconhecido&#92;&quot;,&#92;&quot;tempo (s)&#92;&quot;:0.12,&#92;&quot;itera\u00e7\u00f5es&#92;&quot;:&#92;&quot;3 interpolantes (k=1)&#92;&quot;,&#92;&quot;invariante: n\u00f3s&#92;&quot;:null,&#92;&quot;invariante: conjuntos&#92;&quot;:null,&#92;&quot;invariante verificado (SFOTS)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;,&#92;&quot;e_modelo (CFA do professor)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;,&#92;&quot;tra\u00e7o (passos)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;},{&#92;&quot;N&#92;&quot;:3,&#92;&quot;algoritmo&#92;&quot;:&#92;&quot;Spacer&#92;&quot;,&#92;&quot;resultado&#92;&quot;:&#92;&quot;inseguro&#92;&quot;,&#92;&quot;tempo (s)&#92;&quot;:2.132,&#92;&quot;itera\u00e7\u00f5es&#92;&quot;:&#92;&quot;profundidade 6&#92;&quot;,&#92;&quot;invariante: n\u00f3s&#92;&quot;:null,&#92;&quot;invariante: conjuntos&#92;&quot;:null,&#92;&quot;invariante verificado (SFOTS)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;,&#92;&quot;e_modelo (CFA do professor)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;,&#92;&quot;tra\u00e7o (passos)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;}]&quot;' data-total-rows='3' data-total-columns='10' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-show-filters='false' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "JHGl",
+      "code_hash": "08a0b5b8dc2c778bd0d22cbf0ab29819",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"5-comparacao-para-n-crescente-sistema-original\">5. Compara\u00e7\u00e3o para <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex> crescente (sistema original)</h2>\n<span class=\"paragraph\">O <strong>mesmo</strong> SFOTS \u00e9 entregue aos tr\u00eas algoritmos (o PDR e o Spacer recebem a sua tradu\u00e7\u00e3o para o mesmo CFA),\ncom o mesmo tempo limite.</span>\n<ul>\n<li><strong>Tempo:</strong> <code>time.perf_counter()</code> \u00e0 volta da procura (sem construir o CFA, sem verificar, sem extrair tra\u00e7os).</li>\n<li><strong>Itera\u00e7\u00f5es:</strong> PDR = frames / obriga\u00e7\u00f5es; interpolantes = interpolantes calculados e <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex> final;\n  Spacer = <code>SPACER max depth</code>. <strong>N\u00e3o s\u00e3o grandezas equivalentes.</strong></li>\n<li><strong>Dimens\u00e3o do invariante</strong> (crit\u00e9rio \u00fanico, em booleanos, ap\u00f3s <code>simplify</code>): n\u00f3s distintos da f\u00f3rmula (DAG) e\n  conjuntos de topo. O invariante do PDR e do Spacer \u00e9 traduzido de inteiros 0/1 para booleanos antes de medir.</li>\n<li><strong>Invariante verificado:</strong> as tr\u00eas consultas sobre o SFOTS (e o <code>e_modelo</code> do professor no PDR e no Spacer).\n  <code>\u2014</code> ou <code>N\u00c3O</code> nunca \u00e9 prova.</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "svvP",
+      "code_hash": "c1998c061951007304adddb16b190e36",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Tempo limite por execu\u00e7\u00e3o: 20 s.</span></span><marimo-ui-element object-id='svvP-0' random-id='f564b490-4b38-f18d-0bfa-8c153680f902'><marimo-table data-initial-value='[]' data-label='null' data-data='&quot;[{&#92;&quot;N&#92;&quot;:2,&#92;&quot;algoritmo&#92;&quot;:&#92;&quot;PDR&#92;&quot;,&#92;&quot;resultado&#92;&quot;:&#92;&quot;seguro&#92;&quot;,&#92;&quot;tempo (s)&#92;&quot;:11.422,&#92;&quot;itera\u00e7\u00f5es&#92;&quot;:&#92;&quot;7 frames / 65 obriga\u00e7\u00f5es&#92;&quot;,&#92;&quot;invariante: n\u00f3s&#92;&quot;:43,&#92;&quot;invariante: conjuntos&#92;&quot;:11,&#92;&quot;invariante verificado (SFOTS)&#92;&quot;:&#92;&quot;sim&#92;&quot;,&#92;&quot;e_modelo (CFA do professor)&#92;&quot;:&#92;&quot;sim&#92;&quot;,&#92;&quot;tra\u00e7o (passos)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;},{&#92;&quot;N&#92;&quot;:2,&#92;&quot;algoritmo&#92;&quot;:&#92;&quot;Interpolantes (CHC)&#92;&quot;,&#92;&quot;resultado&#92;&quot;:&#92;&quot;desconhecido&#92;&quot;,&#92;&quot;tempo (s)&#92;&quot;:0.122,&#92;&quot;itera\u00e7\u00f5es&#92;&quot;:&#92;&quot;3 interpolantes (k=1)&#92;&quot;,&#92;&quot;invariante: n\u00f3s&#92;&quot;:null,&#92;&quot;invariante: conjuntos&#92;&quot;:null,&#92;&quot;invariante verificado (SFOTS)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;,&#92;&quot;e_modelo (CFA do professor)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;,&#92;&quot;tra\u00e7o (passos)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;},{&#92;&quot;N&#92;&quot;:2,&#92;&quot;algoritmo&#92;&quot;:&#92;&quot;Spacer&#92;&quot;,&#92;&quot;resultado&#92;&quot;:&#92;&quot;seguro&#92;&quot;,&#92;&quot;tempo (s)&#92;&quot;:0.214,&#92;&quot;itera\u00e7\u00f5es&#92;&quot;:&#92;&quot;profundidade 4&#92;&quot;,&#92;&quot;invariante: n\u00f3s&#92;&quot;:17,&#92;&quot;invariante: conjuntos&#92;&quot;:5,&#92;&quot;invariante verificado (SFOTS)&#92;&quot;:&#92;&quot;sim&#92;&quot;,&#92;&quot;e_modelo (CFA do professor)&#92;&quot;:&#92;&quot;sim&#92;&quot;,&#92;&quot;tra\u00e7o (passos)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;},{&#92;&quot;N&#92;&quot;:3,&#92;&quot;algoritmo&#92;&quot;:&#92;&quot;PDR&#92;&quot;,&#92;&quot;resultado&#92;&quot;:&#92;&quot;desconhecido&#92;&quot;,&#92;&quot;tempo (s)&#92;&quot;:20.02,&#92;&quot;itera\u00e7\u00f5es&#92;&quot;:&#92;&quot;4 frames / 84 obriga\u00e7\u00f5es&#92;&quot;,&#92;&quot;invariante: n\u00f3s&#92;&quot;:null,&#92;&quot;invariante: conjuntos&#92;&quot;:null,&#92;&quot;invariante verificado (SFOTS)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;,&#92;&quot;e_modelo (CFA do professor)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;,&#92;&quot;tra\u00e7o (passos)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;},{&#92;&quot;N&#92;&quot;:3,&#92;&quot;algoritmo&#92;&quot;:&#92;&quot;Interpolantes (CHC)&#92;&quot;,&#92;&quot;resultado&#92;&quot;:&#92;&quot;desconhecido&#92;&quot;,&#92;&quot;tempo (s)&#92;&quot;:0.134,&#92;&quot;itera\u00e7\u00f5es&#92;&quot;:&#92;&quot;3 interpolantes (k=1)&#92;&quot;,&#92;&quot;invariante: n\u00f3s&#92;&quot;:null,&#92;&quot;invariante: conjuntos&#92;&quot;:null,&#92;&quot;invariante verificado (SFOTS)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;,&#92;&quot;e_modelo (CFA do professor)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;,&#92;&quot;tra\u00e7o (passos)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;},{&#92;&quot;N&#92;&quot;:3,&#92;&quot;algoritmo&#92;&quot;:&#92;&quot;Spacer&#92;&quot;,&#92;&quot;resultado&#92;&quot;:&#92;&quot;seguro&#92;&quot;,&#92;&quot;tempo (s)&#92;&quot;:0.667,&#92;&quot;itera\u00e7\u00f5es&#92;&quot;:&#92;&quot;profundidade 5&#92;&quot;,&#92;&quot;invariante: n\u00f3s&#92;&quot;:22,&#92;&quot;invariante: conjuntos&#92;&quot;:7,&#92;&quot;invariante verificado (SFOTS)&#92;&quot;:&#92;&quot;sim&#92;&quot;,&#92;&quot;e_modelo (CFA do professor)&#92;&quot;:&#92;&quot;sim&#92;&quot;,&#92;&quot;tra\u00e7o (passos)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;},{&#92;&quot;N&#92;&quot;:4,&#92;&quot;algoritmo&#92;&quot;:&#92;&quot;PDR&#92;&quot;,&#92;&quot;resultado&#92;&quot;:&#92;&quot;desconhecido&#92;&quot;,&#92;&quot;tempo (s)&#92;&quot;:20.061,&#92;&quot;itera\u00e7\u00f5es&#92;&quot;:&#92;&quot;3 frames / 109 obriga\u00e7\u00f5es&#92;&quot;,&#92;&quot;invariante: n\u00f3s&#92;&quot;:null,&#92;&quot;invariante: conjuntos&#92;&quot;:null,&#92;&quot;invariante verificado (SFOTS)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;,&#92;&quot;e_modelo (CFA do professor)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;,&#92;&quot;tra\u00e7o (passos)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;},{&#92;&quot;N&#92;&quot;:4,&#92;&quot;algoritmo&#92;&quot;:&#92;&quot;Interpolantes (CHC)&#92;&quot;,&#92;&quot;resultado&#92;&quot;:&#92;&quot;desconhecido&#92;&quot;,&#92;&quot;tempo (s)&#92;&quot;:0.174,&#92;&quot;itera\u00e7\u00f5es&#92;&quot;:&#92;&quot;3 interpolantes (k=1)&#92;&quot;,&#92;&quot;invariante: n\u00f3s&#92;&quot;:null,&#92;&quot;invariante: conjuntos&#92;&quot;:null,&#92;&quot;invariante verificado (SFOTS)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;,&#92;&quot;e_modelo (CFA do professor)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;,&#92;&quot;tra\u00e7o (passos)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;},{&#92;&quot;N&#92;&quot;:4,&#92;&quot;algoritmo&#92;&quot;:&#92;&quot;Spacer&#92;&quot;,&#92;&quot;resultado&#92;&quot;:&#92;&quot;seguro&#92;&quot;,&#92;&quot;tempo (s)&#92;&quot;:4.311,&#92;&quot;itera\u00e7\u00f5es&#92;&quot;:&#92;&quot;profundidade 6&#92;&quot;,&#92;&quot;invariante: n\u00f3s&#92;&quot;:37,&#92;&quot;invariante: conjuntos&#92;&quot;:12,&#92;&quot;invariante verificado (SFOTS)&#92;&quot;:&#92;&quot;sim&#92;&quot;,&#92;&quot;e_modelo (CFA do professor)&#92;&quot;:&#92;&quot;sim&#92;&quot;,&#92;&quot;tra\u00e7o (passos)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;},{&#92;&quot;N&#92;&quot;:5,&#92;&quot;algoritmo&#92;&quot;:&#92;&quot;PDR&#92;&quot;,&#92;&quot;resultado&#92;&quot;:&#92;&quot;desconhecido&#92;&quot;,&#92;&quot;tempo (s)&#92;&quot;:20.016,&#92;&quot;itera\u00e7\u00f5es&#92;&quot;:&#92;&quot;3 frames / 84 obriga\u00e7\u00f5es&#92;&quot;,&#92;&quot;invariante: n\u00f3s&#92;&quot;:null,&#92;&quot;invariante: conjuntos&#92;&quot;:null,&#92;&quot;invariante verificado (SFOTS)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;,&#92;&quot;e_modelo (CFA do professor)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;,&#92;&quot;tra\u00e7o (passos)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;},{&#92;&quot;N&#92;&quot;:5,&#92;&quot;algoritmo&#92;&quot;:&#92;&quot;Interpolantes (CHC)&#92;&quot;,&#92;&quot;resultado&#92;&quot;:&#92;&quot;desconhecido&#92;&quot;,&#92;&quot;tempo (s)&#92;&quot;:0.206,&#92;&quot;itera\u00e7\u00f5es&#92;&quot;:&#92;&quot;3 interpolantes (k=1)&#92;&quot;,&#92;&quot;invariante: n\u00f3s&#92;&quot;:null,&#92;&quot;invariante: conjuntos&#92;&quot;:null,&#92;&quot;invariante verificado (SFOTS)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;,&#92;&quot;e_modelo (CFA do professor)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;,&#92;&quot;tra\u00e7o (passos)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;},{&#92;&quot;N&#92;&quot;:5,&#92;&quot;algoritmo&#92;&quot;:&#92;&quot;Spacer&#92;&quot;,&#92;&quot;resultado&#92;&quot;:&#92;&quot;seguro&#92;&quot;,&#92;&quot;tempo (s)&#92;&quot;:6.798,&#92;&quot;itera\u00e7\u00f5es&#92;&quot;:&#92;&quot;profundidade 8&#92;&quot;,&#92;&quot;invariante: n\u00f3s&#92;&quot;:51,&#92;&quot;invariante: conjuntos&#92;&quot;:18,&#92;&quot;invariante verificado (SFOTS)&#92;&quot;:&#92;&quot;sim&#92;&quot;,&#92;&quot;e_modelo (CFA do professor)&#92;&quot;:&#92;&quot;sim&#92;&quot;,&#92;&quot;tra\u00e7o (passos)&#92;&quot;:&#92;&quot;\u2014&#92;&quot;}]&quot;' data-total-rows='12' data-total-columns='10' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='30' data-show-filters='false' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='[]' data-hidden-columns='[]' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MfTN",
+      "code_hash": "c1552d180e204134394a31e9a9c37f62",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"6-decisoes-e-limitacoes\">6. Decis\u00f5es e limita\u00e7\u00f5es</h2>\n<span class=\"paragraph\"><strong>Decis\u00f5es.</strong> (1) <code>entrar</code> faz <marimo-tex class=\"arithmatex\">||(w_i||)</marimo-tex> passar a falso; <code>sair</code> s\u00f3 exige <marimo-tex class=\"arithmatex\">||(c_i||)</marimo-tex>; <marimo-tex class=\"arithmatex\">||(N \\ge 2||)</marimo-tex>; erro <marimo-tex class=\"arithmatex\">||(=\\bigvee_{i&lt;j}c_i\\wedge c_j||)</marimo-tex>.\n(2) <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>-indu\u00e7\u00e3o: base por BMC incremental e passo sobre <marimo-tex class=\"arithmatex\">||(k+1||)</marimo-tex> estados arbitr\u00e1rios; s\u00f3 h\u00e1 prova se ambos forem <code>unsat</code>.\n(3) A inacessibilidade do contraexemplo do passo \u00e9 justificada por um invariante estrutural <strong>verificado</strong> (n\u00e3o\nassumido). (4) PDR: o <code>pdr_lia.py</code> \u00e9 usado <strong>sem altera\u00e7\u00f5es</strong>; os booleanos s\u00e3o codificados como inteiros 0/1 e\no tempo limite vem de uma subclasse que s\u00f3 acrescenta uma verifica\u00e7\u00e3o de prazo. (5) Qualquer invariante \u00e9\nverificado sobre o SFOTS booleano e qualquer tra\u00e7o \u00e9 validado passo a passo. (6) O Spacer recebe o mesmo CFA do PDR.</span>\n<span class=\"paragraph\"><strong>Limita\u00e7\u00f5es.</strong></span>\n<ul>\n<li>O algoritmo da 1.\u00aa parte <strong>n\u00e3o foi fornecido</strong>: a sec\u00e7\u00e3o 3.2 \u00e9 uma reconstru\u00e7\u00e3o (McMillan com interpolantes\n  via CHC's), n\u00e3o o original.</li>\n<li>O PDR do professor \u00e9 did\u00e1tico (MBP linear sobre inteiros, sem indu\u00e7\u00e3o relativa) e pode esgotar o tempo para\n  <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex> moderado; aparece como <code>desconhecido</code>. O <code>spacer</code> do professor n\u00e3o exp\u00f5e estat\u00edsticas, por isso o Spacer\n  corre uma c\u00f3pia das mesmas CHC's que devolve a profundidade.</li>\n<li>O notebook depende de <code>pdr_lia.py</code> na mesma pasta e de o executar com <code>pdr_lia.app.run()</code>.</li>\n<li>O interpolante \u00e9 <em>um</em> modelo das CHC's (n\u00e3o o mais forte nem o mais fraco), e a dimens\u00e3o do invariante depende disso.</li>\n<li>Os contadores de itera\u00e7\u00f5es n\u00e3o s\u00e3o compar\u00e1veis entre algoritmos; os tempos dependem da m\u00e1quina e da vers\u00e3o do Z3.</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BUMK",
+      "code_hash": null,
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
           }
         }
       ],
