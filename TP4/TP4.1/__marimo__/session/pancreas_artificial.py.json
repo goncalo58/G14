@@ -1,0 +1,373 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.24.2",
+    "script_metadata_hash": "d24f608e222beb7610be52a33951bcf9"
+  },
+  "cells": [
+    {
+      "id": "WdXB",
+      "code_hash": "e4938ea51b85152b8bd9c2daabfde929",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Aqao",
+      "code_hash": "a9158a5d657cd25a27bac43404f95eb7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"tp4-exercicio-1-pancreas-artificial\">TP4 \u2014 Exerc\u00edcio 1: P\u00e2ncreas artificial</h1>\n<h2 id=\"1-automato-hibrido\">1. Aut\u00f3mato h\u00edbrido</h2></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "QfyL",
+      "code_hash": "9bed866d83ac27470dc1dd99bd3869c3",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-mermaid data-diagram='&quot;&#92;nstateDiagram-v2&#92;n    [*] --&#92;u003e BASAL: t=0, G\u2208[100,180], I\u2208[0,20]&#92;n    BASAL: BASAL (u = u_b)&#92;n    BOLUS: BOLUS (u = u_B)&#92;n    SUSP: SUSP (u = 0)&#92;n    BASAL --&#92;u003e SUSP: Gp &#92;u003c Ls / t=0&#92;n    BASAL --&#92;u003e BOLUS: G &#92;u003e 180 e Gp \u2265 Ls / t=0&#92;n    BOLUS --&#92;u003e SUSP: Gp &#92;u003c Ls / t=0&#92;n    BOLUS --&#92;u003e BASAL: t \u2265 T_B ou G \u2264 140&#92;n    SUSP --&#92;u003e BASAL: G &#92;u003e 100 e t \u2265 T_S&#92;n    BASAL --&#92;u003e ALARME: G &#92;u003c 50 ou G &#92;u003e 300&#92;n    BOLUS --&#92;u003e ALARME: G &#92;u003c 50 ou G &#92;u003e 300&#92;n    SUSP --&#92;u003e ALARME: G &#92;u003c 50 ou G &#92;u003e 300&#92;n&quot;'></marimo-mermaid>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "NOpl",
+      "code_hash": "73497d58d9dbaa62386f82129a8284c0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Fluxos</strong> (em todos os modos, com o respetivo <marimo-tex class=\"arithmatex\">||(u||)</marimo-tex>):\n<marimo-tex class=\"arithmatex\">||(\\dot G = r - aI,\\ \\dot I = u - bI,\\ \\dot t = 1||)</marimo-tex>, com <marimo-tex class=\"arithmatex\">||(r\\in[0,r_{max}]||)</marimo-tex>.</span>\n<span class=\"paragraph\"><strong>Invariantes dos modos.</strong> Como as transi\u00e7\u00f5es s\u00e3o urgentes, o tempo s\u00f3\navan\u00e7a num modo enquanto nenhuma guarda de sa\u00edda est\u00e1 ativa:</span>\n<table>\n<thead>\n<tr>\n<th>modo</th>\n<th>invariante (al\u00e9m de <marimo-tex class=\"arithmatex\">||(50 \\le G \\le 300||)</marimo-tex>)</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>BASAL</td>\n<td><marimo-tex class=\"arithmatex\">||(G_p \\ge L_s \\land G \\le 180||)</marimo-tex></td>\n</tr>\n<tr>\n<td>BOLUS</td>\n<td><marimo-tex class=\"arithmatex\">||(G_p \\ge L_s \\land t &lt; T_B \\land G &gt; 140||)</marimo-tex></td>\n</tr>\n<tr>\n<td>SUSP</td>\n<td><marimo-tex class=\"arithmatex\">||(G \\le 100 \\lor t &lt; T_S||)</marimo-tex></td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\"><strong>Decis\u00f5es de modela\u00e7\u00e3o.</strong> Se v\u00e1rias guardas estiverem ativas, a escolha \u00e9\nn\u00e3o determinista. Em ALARME (absorvente) a infus\u00e3o para (<marimo-tex class=\"arithmatex\">||(u=0||)</marimo-tex>) e o tempo\ncontinua.</span>\n<h2 id=\"2-fots\">2. FOTS</h2></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "liWT",
+      "code_hash": "d1a60fd2a84f0be986d8831f813fe884",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "XwuW",
+      "code_hash": "ee11dec803a99c121263a0c6a8a27721",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"3-bmc\">3. BMC</h2>\n<span class=\"paragraph\"><div class=\"language-text codehilite\"><pre><span></span><code>I(X0) \u2227 T(X0,X1) \u2227 ... \u2227 T(Xk-1,Xk) \u2227 \u00acprop(Xk)      k = 0, 1, ..., K\n</code></pre></div>\nIncremental: cada <marimo-tex class=\"arithmatex\">||(T||)</marimo-tex> \u00e9 acrescentado uma vez; <marimo-tex class=\"arithmatex\">||(\\neg prop||)</marimo-tex> vai num <code>push/pop</code>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Jnzq",
+      "code_hash": "7f90db4c1458b4f31ac5b82643ca9571",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "plGW",
+      "code_hash": "0f6c6b86a8525f0a570489738ba1594e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>BMC, K = 20:</strong> nenhum tra\u00e7o viola <marimo-tex class=\"arithmatex\">||(G \\ge 70||)</marimo-tex> nem atinge ALARME.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "WdtV",
+      "code_hash": "91c98ab526399e640761011a8a6e30f9",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"4-k-inducao-e-invariante\">4. <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>-indu\u00e7\u00e3o e invariante</h2>\n<h3 id=\"porque-falha-a-k-inducao-de-g-ge-70\">Porque falha a <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>-indu\u00e7\u00e3o de <marimo-tex class=\"arithmatex\">||(G \\ge 70||)</marimo-tex></h3>\n<span class=\"paragraph\"><marimo-tex class=\"arithmatex\">||(G\\ge 70||)</marimo-tex> n\u00e3o diz nada sobre a insulina ativa. O passo indutivo parte de\nestados <strong>arbitr\u00e1rios</strong> (mesmo inalcan\u00e7\u00e1veis). Exemplo com <marimo-tex class=\"arithmatex\">||(r=0||)</marimo-tex>, SUSP e\n<marimo-tex class=\"arithmatex\">||(G\\le100||)</marimo-tex>, onde <marimo-tex class=\"arithmatex\">||(G_p||)</marimo-tex> \u00e9 constante e <marimo-tex class=\"arithmatex\">||(I||)</marimo-tex> passa a metade em cada passo:</span>\n<span class=\"paragraph\"><div class=\"language-scdoc codehilite\"><pre><span></span><code>G_n = Gp + 0,4 \u00b7 I0 / 2^n          com Gp = 69\n\nn:    0      1     ...    k-1          k\nG:  alto \u2192 desce \u2192 ... \u2192  \u2265 70   \u2192    &lt; 70\n</code></pre></div>\nBasta <marimo-tex class=\"arithmatex\">||(2{,}5\\cdot 2^{k-1} &lt; I_0 \\le 2{,}5\\cdot 2^{k}||)</marimo-tex>. Em SUSP isto serve at\u00e9\n<marimo-tex class=\"arithmatex\">||(k=4||)</marimo-tex> (<marimo-tex class=\"arithmatex\">||(G\\le100||)</marimo-tex> obriga a <marimo-tex class=\"arithmatex\">||(I_0\\le77{,}5||)</marimo-tex>). Em <strong>ALARME</strong> (tamb\u00e9m <marimo-tex class=\"arithmatex\">||(u=0||)</marimo-tex>, sem\nguardas) o mesmo tra\u00e7o serve para <strong>qualquer</strong> <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ueoS",
+      "code_hash": "d0315b60ca70680686898b44dc17c751",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "VKwB",
+      "code_hash": "b3b5cb6fc719d8033759e5f0be4c1ed6",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><div class=\"language-text codehilite\"><pre><span></span><code>k=1: base=True, passo=False\n k | modo   |       G |       I |      Gp |   t |    r\n---+--------+---------+---------+---------+-----+-----\n 0 | ALARME |   70.00 |    5.00 |   68.00 | -10 | 0.00\n 1 | ALARME |   69.00 |    2.50 |   68.00 |   0 | 0.00\nk=2: base=True, passo=False\n k | modo   |       G |       I |      Gp |   t |    r\n---+--------+---------+---------+---------+-----+-----\n 0 | BOLUS  |  300.50 | 1155.00 | -161.50 |   0 | 0.00\n 1 | ALARME |  300.50 | 1155.00 | -161.50 |   0 | 0.00\n 2 | ALARME |   69.50 |  577.50 | -161.50 |  10 | 0.00\nk=3: base=True, passo=False\n k | modo   |       G |       I |      Gp |   t |    r\n---+--------+---------+---------+---------+-----+-----\n 0 | ALARME |   95.50 |  110.00 |   51.50 | -21 | 0.00\n 1 | ALARME |   73.50 |   55.00 |   51.50 | -11 | 1.20\n 2 | ALARME |   74.50 |   27.50 |   63.50 |  -1 | 0.00\n 3 | ALARME |   69.00 |   13.75 |   63.50 |   9 | 0.00\nk=4: base=True, passo=False\n k | modo   |       G |       I |      Gp |   t |    r\n---+--------+---------+---------+---------+-----+-----\n 0 | SUSP   |  282.50 |  710.00 |   -1.50 |  20 | 0.00\n 1 | SUSP   |  140.50 |  355.00 |   -1.50 |  30 | 1.20\n 2 | BASAL  |  140.50 |  355.00 |   -1.50 |  30 | 0.00\n 3 | SUSP   |  140.50 |  355.00 |   -1.50 |   0 | 0.00\n 4 | SUSP   |   69.50 |  177.50 |   -1.50 |  10 | 0.00\n</code></pre></div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "VMZA",
+      "code_hash": "5a381788f647276473d3c5e5110ceacb",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"invariante-indutivo\">Invariante indutivo</h3>\n<span class=\"paragraph\">Com <marimo-tex class=\"arithmatex\">||(G_p = G - \\frac ab I||)</marimo-tex> obt\u00e9m-se, num passo temporizado:</span>\n<marimo-tex class=\"arithmatex\">||[G_p' = G_p + \\Delta\\left(r - \\tfrac ab u\\right)||]</marimo-tex><div class=\"language-gdscript codehilite\"><pre><span></span><code><span class=\"n\">modo</span><span class=\"w\">    </span><span class=\"n\">u</span><span class=\"w\">    </span><span class=\"n\">varia\u00e7\u00e3o</span><span class=\"w\"> </span><span class=\"n\">de</span><span class=\"w\"> </span><span class=\"n\">Gp</span><span class=\"w\"> </span><span class=\"n\">por</span><span class=\"w\"> </span><span class=\"n\">passo</span><span class=\"w\"> </span><span class=\"p\">(</span><span class=\"n\">r</span><span class=\"w\"> </span><span class=\"err\">\u2208</span><span class=\"w\"> </span><span class=\"p\">[</span><span class=\"mi\">0</span><span class=\"p\">;</span><span class=\"w\"> </span><span class=\"mi\">1</span><span class=\"p\">,</span><span class=\"mi\">2</span><span class=\"p\">])</span>\n<span class=\"n\">BASAL</span><span class=\"w\">   </span><span class=\"mi\">1</span><span class=\"w\">    </span><span class=\"p\">[</span><span class=\"w\"> </span><span class=\"o\">-</span><span class=\"mi\">4</span><span class=\"w\"> </span><span class=\"p\">,</span><span class=\"w\"> </span><span class=\"o\">+</span><span class=\"mi\">8</span><span class=\"w\"> </span><span class=\"p\">]</span>\n<span class=\"n\">BOLUS</span><span class=\"w\">   </span><span class=\"mi\">3</span><span class=\"w\">    </span><span class=\"p\">[</span><span class=\"o\">-</span><span class=\"mi\">12</span><span class=\"w\"> </span><span class=\"p\">,</span><span class=\"w\">  </span><span class=\"mi\">0</span><span class=\"w\"> </span><span class=\"p\">]</span>\n<span class=\"n\">SUSP</span><span class=\"w\">    </span><span class=\"mi\">0</span><span class=\"w\">    </span><span class=\"p\">[</span><span class=\"w\">  </span><span class=\"mi\">0</span><span class=\"w\"> </span><span class=\"p\">,</span><span class=\"w\"> </span><span class=\"o\">+</span><span class=\"mi\">12</span><span class=\"p\">]</span>\n</code></pre></div>\n<ul>\n<li><marimo-tex class=\"arithmatex\">||(I' = 0{,}5I + 10u||)</marimo-tex>, logo <marimo-tex class=\"arithmatex\">||(0\\le I\\le u_B/b = 60||)</marimo-tex>.</li>\n<li><marimo-tex class=\"arithmatex\">||(G_p||)</marimo-tex> s\u00f3 desce em BASAL/BOLUS, a partir de <marimo-tex class=\"arithmatex\">||(G_p\\ge L_s||)</marimo-tex>; logo\n  <marimo-tex class=\"arithmatex\">||(G_p \\ge L_s - \\Delta\\frac ab u_B = 78||)</marimo-tex>. Como <marimo-tex class=\"arithmatex\">||(I\\ge0||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(G\\ge G_p\\ge 70||)</marimo-tex>.</li>\n<li>Para excluir o alarme por <strong>hiperglicemia</strong> \u00e9 preciso um limite superior:\n  um passo BASAL parte de <marimo-tex class=\"arithmatex\">||(G_p\\le G\\le180||)</marimo-tex>, logo <marimo-tex class=\"arithmatex\">||(G_p\\le 188||)</marimo-tex>.</li>\n<li>Em SUSP entra-se com <marimo-tex class=\"arithmatex\">||(G_p&lt;L_s||)</marimo-tex> e sobe-se no m\u00e1ximo 12 por passo at\u00e9\n  <marimo-tex class=\"arithmatex\">||(t=T_S||)</marimo-tex>: enquanto <marimo-tex class=\"arithmatex\">||(t&lt;T_S||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(G_p \\le L_s + 1{,}2\\,t||)</marimo-tex>. Depois s\u00f3 h\u00e1 passos com\n  <marimo-tex class=\"arithmatex\">||(G\\le100||)</marimo-tex>. No total, <marimo-tex class=\"arithmatex\">||(G_p\\le\\max(L_s+36,\\;112)||)</marimo-tex>.</li>\n<li>Ent\u00e3o <marimo-tex class=\"arithmatex\">||(G \\le 188 + 0{,}4\\times 60 = 212 &lt; 300||)</marimo-tex>.</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Ihjb",
+      "code_hash": "aedc4e3309c45519ba15d477c25b3fc3",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "IyRE",
+      "code_hash": "90755f62c7edc757422e9986cca4836b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><code>G \u2265 70</code>: {'inicial': True, 'indutivo': True, 'implica_prop': True}</span>\n<span class=\"paragraph\"><code>sem ALARME</code>: {'inicial': True, 'indutivo': True, 'implica_prop': True}</span>\n<span class=\"paragraph\"><strong>Provado para qualquer n\u00famero de passos.</strong></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "fcYQ",
+      "code_hash": "f0100792e2b604ff7ac3d723b5f1798c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"5-vivacidade-limitada-pos-refeicao\">5. Vivacidade limitada (p\u00f3s-refei\u00e7\u00e3o)</h2>\n<span class=\"paragraph\">Procura-se o maior <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex> com um tra\u00e7o em que <marimo-tex class=\"arithmatex\">||(G&gt;180||)</marimo-tex> em todos os estados.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Vuwv",
+      "code_hash": "81a5118680aea915581047033d80fc1c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nVwm",
+      "code_hash": "f6661ce7899c8a20950ee46776c34635",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Tra\u00e7o mais longo: <strong>11 transi\u00e7\u00f5es</strong>, das quais <strong>7 temporizadas</strong>: <marimo-tex class=\"arithmatex\">||(G&gt;180||)</marimo-tex> durante <strong>70 minutos</strong> (da primeira \u00e0 \u00faltima amostra).</span>\n<div class=\"language-restructuredtext codehilite\"><pre><span></span><code> k | modo   |       G |       I |      Gp |   t |    r\n---+--------+---------+---------+---------+-----+-----\n 0 | BOLUS  |  210.00 |    0.00 |  210.00 |   0 | 0.12\n 1 | BOLUS  |  211.19 |   30.00 |  199.19 |  10 | 0.50\n 2 | BOLUS  |  210.19 |   45.00 |  192.19 |  20 | 0.50\n 3 | BOLUS  |  206.19 |   52.50 |  185.19 |  30 | 0.00\n 4 | BASAL  |  206.19 |   52.50 |  185.19 |  30 | 0.00\n 5 | BOLUS  |  206.19 |   52.50 |  185.19 |   0 | 0.50\n 6 | BOLUS  |  200.69 |   56.25 |  178.19 |  10 | 0.50\n 7 | BOLUS  |  194.44 |   58.12 |  171.19 |  20 | 0.50\n 8 | BOLUS  |  187.81 |   59.06 |  164.19 |  30 | 0.00\n 9 | BASAL  |  187.81 |   59.06 |  164.19 |  30 | 0.00\n10 | BOLUS  |  187.81 |   59.06 |  164.19 |   0 | 0.50\n11 | BOLUS  |  181.00 |   59.53 |  157.19 |  10 | 0.00\n</code></pre></div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "NJrA",
+      "code_hash": "35ca1c6a536dabcb3cfd80b2e20aaba9",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"6-l_s-72\">6. <marimo-tex class=\"arithmatex\">||(L_s = 72||)</marimo-tex></h2>\n<span class=\"paragraph\">No contraexemplo, o controlador s\u00f3 suspende quando <marimo-tex class=\"arithmatex\">||(G_p&lt;72||)</marimo-tex>. Nesse momento\na insulina j\u00e1 injetada vai levar a glicose at\u00e9 <marimo-tex class=\"arithmatex\">||(G_p||)</marimo-tex> (se <marimo-tex class=\"arithmatex\">||(r=0||)</marimo-tex>), mesmo sem\nmais infus\u00e3o: a suspens\u00e3o chega <strong>tarde demais</strong>.</span>\n<h3 id=\"relacao-que-garante-a-seguranca\">Rela\u00e7\u00e3o que garante a seguran\u00e7a</h3>\n<span class=\"paragraph\">O \u00faltimo passo com infus\u00e3o parte de <marimo-tex class=\"arithmatex\">||(G_p\\ge L_s||)</marimo-tex> e desce no m\u00e1ximo\n<marimo-tex class=\"arithmatex\">||(\\Delta\\frac ab u_B||)</marimo-tex>. Com <marimo-tex class=\"arithmatex\">||(b\\Delta\\le1||)</marimo-tex> (para <marimo-tex class=\"arithmatex\">||(I\\ge0||)</marimo-tex>) e sendo <marimo-tex class=\"arithmatex\">||(G\\ge G_p||)</marimo-tex>:</span>\n<marimo-tex class=\"arithmatex\">||[\\boxed{L_s \\ge 70 + \\Delta\\,\\frac{a}{b}\\,u_B}\\qquad (= 82)||]</marimo-tex><span class=\"paragraph\"><strong>\u00c9 suficiente, mas n\u00e3o necess\u00e1ria para estes par\u00e2metros.</strong> Um passo em\nBOLUS exige <marimo-tex class=\"arithmatex\">||(G&gt;140||)</marimo-tex>, logo <marimo-tex class=\"arithmatex\">||(G_p&gt;140-0{,}4\\cdot60=116||)</marimo-tex>: o BOLUS nunca leva\n<marimo-tex class=\"arithmatex\">||(G_p||)</marimo-tex> abaixo de 104. A descida cr\u00edtica \u00e9 a de BASAL, o que d\u00e1\n<marimo-tex class=\"arithmatex\">||(L_s\\ge 70+\\Delta\\frac ab u_b = 74||)</marimo-tex>. A f\u00f3rmula com <marimo-tex class=\"arithmatex\">||(u_B||)</marimo-tex> \u00e9 a garantia que\nn\u00e3o depende da guarda <marimo-tex class=\"arithmatex\">||(G\\le140||)</marimo-tex>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nobh",
+      "code_hash": "b020a003776d7e179aa9f9df4d63dbdd",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Viola\u00e7\u00e3o com <strong>k = 10</strong>. Invariante com <marimo-tex class=\"arithmatex\">||(L_s=72||)</marimo-tex>: {'inicial': True, 'indutivo': True, 'implica_prop': False}</span>\n<div class=\"language-restructuredtext codehilite\"><pre><span></span><code> k | modo   |       G |       I |      Gp |   t |    r\n---+--------+---------+---------+---------+-----+-----\n 0 | BASAL  |  100.00 |   17.59 |   92.96 |   0 | 0.00\n 1 | BASAL  |   96.48 |   18.79 |   88.96 |  10 | 0.00\n 2 | BASAL  |   92.72 |   19.40 |   84.96 |  20 | 0.00\n 3 | BASAL  |   88.84 |   19.70 |   80.96 |  30 | 0.00\n 4 | BASAL  |   84.90 |   19.85 |   76.96 |  40 | 0.00\n 5 | BASAL  |   80.93 |   19.92 |   72.96 |  50 | 0.00\n 6 | BASAL  |   76.95 |   19.96 |   68.96 |  60 | 0.00\n 7 | SUSP   |   76.95 |   19.96 |   68.96 |   0 | 0.00\n 8 | SUSP   |   72.96 |    9.98 |   68.96 |  10 | 0.00\n 9 | SUSP   |   70.96 |    4.99 |   68.96 |  20 | 0.00\n10 | SUSP   |   69.96 |    2.50 |   68.96 |  30 | 0.00\n</code></pre></div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "UxVn",
+      "code_hash": "7390342170fef06e94ae5294ba4984cd",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Com <marimo-tex class=\"arithmatex\">||(L_s=74||)</marimo-tex>, o invariante refinado prova <marimo-tex class=\"arithmatex\">||(G\\ge70||)</marimo-tex>: {'inicial': True, 'indutivo': True, 'implica_prop': True}</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PkKv",
+      "code_hash": "b0d2f8b19eed4f1f229197266145c37e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"bonus-a-periodo-de-amostragem\">B\u00f3nus A \u2014 Per\u00edodo de amostragem</h2>\n<span class=\"paragraph\">O Euler s\u00f3 faz sentido com <marimo-tex class=\"arithmatex\">||(b\\Delta\\le1||)</marimo-tex>, isto \u00e9 <marimo-tex class=\"arithmatex\">||(\\Delta\\le20||)</marimo-tex>: acima disso,\n<marimo-tex class=\"arithmatex\">||(I'=(1-b\\Delta)I+\\Delta u||)</marimo-tex> pode ficar <strong>negativa</strong>.</span>\n<span class=\"paragraph\">Para <marimo-tex class=\"arithmatex\">||(\\Delta\\le20||)</marimo-tex>: BASAL d\u00e1 <marimo-tex class=\"arithmatex\">||(G_p\\ge 90-0{,}4\\Delta\\ge82||)</marimo-tex> e BOLUS d\u00e1\n<marimo-tex class=\"arithmatex\">||(G_p&gt;116-1{,}2\\Delta\\ge92||)</marimo-tex>. Logo <marimo-tex class=\"arithmatex\">||(G\\ge G_p\\ge70||)</marimo-tex> para todo o\n<marimo-tex class=\"arithmatex\">||(\\Delta\\in(0,20]||)</marimo-tex>: <strong>o maior <marimo-tex class=\"arithmatex\">||(\\Delta||)</marimo-tex> com sentido f\u00edsico e seguro (quanto \u00e0\nhipoglicemia) \u00e9 20 min</strong>. Acima disso o BMC encontra viola\u00e7\u00f5es (p. ex.\n<marimo-tex class=\"arithmatex\">||(\\Delta=35||)</marimo-tex>), mas j\u00e1 num modelo com insulina negativa ap\u00f3s o passo.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "sZES",
+      "code_hash": "f81c649296b44a7d3c5e15be0be893b0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">\u0394 = 5, 10, 15, 20 verificados. Com \u0394 = 35:</span>\n<div class=\"language-restructuredtext codehilite\"><pre><span></span><code> k | modo   |       G |       I |      Gp |   t |    r\n---+--------+---------+---------+---------+-----+-----\n 0 | BASAL  |  100.00 |   12.10 |   95.16 |   0 | 0.25\n 1 | BASAL  |  100.37 |   25.93 |   90.00 |  35 | 0.40\n 2 | BASAL  |   96.22 |   15.56 |   90.00 |  70 | 0.00\n 3 | BASAL  |   85.33 |   23.33 |   76.00 | 105 | 0.47\n 4 | SUSP   |   85.33 |   23.33 |   76.00 |   0 | 0.00\n 5 | SUSP   |   69.00 |  -17.50 |   76.00 |  35 | 0.00\n</code></pre></div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "qQCH",
+      "code_hash": "b9e234983ef9b2c33946f0d45b96c05a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"bonus-b-controlador-ingenuo\">B\u00f3nus B \u2014 Controlador ing\u00e9nuo</h2>\n<span class=\"paragraph\">Guardas de suspens\u00e3o com <marimo-tex class=\"arithmatex\">||(G&lt;L_s||)</marimo-tex> em vez de <marimo-tex class=\"arithmatex\">||(G_p&lt;L_s||)</marimo-tex>.</span>\n<span class=\"paragraph\"><strong>Com <marimo-tex class=\"arithmatex\">||(L_s=90||)</marimo-tex> o controlador ing\u00e9nuo continua seguro</strong>, ao contr\u00e1rio do que\no enunciado sugere. A raz\u00e3o: a sa\u00edda do BOLUS em <marimo-tex class=\"arithmatex\">||(G\\le140||)</marimo-tex> impede que haja\nmuita insulina ativa com <marimo-tex class=\"arithmatex\">||(G_p||)</marimo-tex> baixo. O invariante abaixo prova-o\n(<marimo-tex class=\"arithmatex\">||(G_p\\ge77||)</marimo-tex>, e quanto mais insulina, maior o <marimo-tex class=\"arithmatex\">||(G_p||)</marimo-tex> garantido).</span>\n<span class=\"paragraph\">A fragilidade aparece com menos margem: com <marimo-tex class=\"arithmatex\">||(L_s=80||)</marimo-tex> o ing\u00e9nuo entra em\nhipoglicemia, enquanto o controlador com <marimo-tex class=\"arithmatex\">||(G_p||)</marimo-tex> \u00e9 seguro (limiar 74).</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RJET",
+      "code_hash": "b55cd72955746cd00940710d6d3ba646",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><marimo-tex class=\"arithmatex\">||(L_s=90||)</marimo-tex>, ing\u00e9nuo: {'inicial': True, 'indutivo': True, 'implica_prop': True}</span>\n<span class=\"paragraph\"><marimo-tex class=\"arithmatex\">||(L_s=80||)</marimo-tex>, ing\u00e9nuo: viola\u00e7\u00e3o com <strong>k = 10</strong></span>\n<div class=\"language-restructuredtext codehilite\"><pre><span></span><code> k | modo   |       G |       I |      Gp |   t |    r\n---+--------+---------+---------+---------+-----+-----\n 0 | BASAL  |  100.00 |   18.79 |   92.48 |   0 | 0.00\n 1 | BASAL  |   96.24 |   19.40 |   88.48 |  10 | 0.00\n 2 | BASAL  |   92.36 |   19.70 |   84.48 |  20 | 0.00\n 3 | BASAL  |   88.42 |   19.85 |   80.48 |  30 | 0.00\n 4 | BASAL  |   84.45 |   19.92 |   76.48 |  40 | 0.05\n 5 | BASAL  |   80.97 |   19.96 |   72.98 |  50 | 0.00\n 6 | BASAL  |   76.97 |   19.98 |   68.98 |  60 | 0.00\n 7 | SUSP   |   76.97 |   19.98 |   68.98 |   0 | 0.00\n 8 | SUSP   |   72.98 |    9.99 |   68.98 |  10 | 0.00\n 9 | SUSP   |   70.98 |    5.00 |   68.98 |  20 | 0.00\n10 | SUSP   |   69.98 |    2.50 |   68.98 |  30 | 0.00\n</code></pre></div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "fwcC",
+      "code_hash": "5566f5e7f0f265496c166d1a72a26fd2",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"bonus-c-hiperglicemia-persistente\">B\u00f3nus C \u2014 Hiperglicemia persistente</h2>\n<span class=\"paragraph\">Com <marimo-tex class=\"arithmatex\">||(r&gt;\\frac ab u_B=1{,}2||)</marimo-tex>, mesmo em BOLUS tem-se <marimo-tex class=\"arithmatex\">||(G_p'&gt;G_p||)</marimo-tex>: a glicose entra\nmais depressa do que a bomba a consegue compensar, e o ALARME (<marimo-tex class=\"arithmatex\">||(G&gt;300||)</marimo-tex>) \u00e9\nalcan\u00e7\u00e1vel. Clinicamente, a dose m\u00e1xima n\u00e3o chega (refei\u00e7\u00e3o muito grande,\ndoen\u00e7a, stress): \u00e9 preciso interven\u00e7\u00e3o humana e o alarme serve para isso.</span>\n<span class=\"paragraph\">Para a procura ser r\u00e1pida fixa-se <marimo-tex class=\"arithmatex\">||(r=r_{max}=2||)</marimo-tex> (um subconjunto dos tra\u00e7os,\nlogo o tra\u00e7o encontrado \u00e9 um tra\u00e7o v\u00e1lido do FOTS).</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "uSbC",
+      "code_hash": "10dfe7974fb96125718731b154ab4ae5",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">ALARME atingido com <strong>k = 20</strong>:</span>\n<div class=\"language-restructuredtext codehilite\"><pre><span></span><code> k | modo   |       G |       I |      Gp |   t |    r\n---+--------+---------+---------+---------+-----+-----\n 0 | BASAL  |  180.00 |    0.00 |  180.00 |   0 | 2.00\n 1 | BASAL  |  200.00 |   10.00 |  196.00 |  10 | 2.00\n 2 | BOLUS  |  200.00 |   10.00 |  196.00 |   0 | 2.00\n 3 | BOLUS  |  218.00 |   35.00 |  204.00 |  10 | 2.00\n 4 | BOLUS  |  231.00 |   47.50 |  212.00 |  20 | 2.00\n 5 | BOLUS  |  241.50 |   53.75 |  220.00 |  30 | 2.00\n 6 | BASAL  |  241.50 |   53.75 |  220.00 |  30 | 2.00\n 7 | BOLUS  |  241.50 |   53.75 |  220.00 |   0 | 2.00\n 8 | BOLUS  |  250.75 |   56.88 |  228.00 |  10 | 2.00\n 9 | BOLUS  |  259.38 |   58.44 |  236.00 |  20 | 2.00\n10 | BOLUS  |  267.69 |   59.22 |  244.00 |  30 | 2.00\n11 | BASAL  |  267.69 |   59.22 |  244.00 |  30 | 2.00\n12 | BOLUS  |  267.69 |   59.22 |  244.00 |   0 | 2.00\n13 | BOLUS  |  275.84 |   59.61 |  252.00 |  10 | 2.00\n14 | BOLUS  |  283.92 |   59.80 |  260.00 |  20 | 2.00\n15 | BOLUS  |  291.96 |   59.90 |  268.00 |  30 | 2.00\n16 | BASAL  |  291.96 |   59.90 |  268.00 |  30 | 2.00\n17 | BOLUS  |  291.96 |   59.90 |  268.00 |   0 | 2.00\n18 | BOLUS  |  299.98 |   59.95 |  276.00 |  10 | 2.00\n19 | BOLUS  |  307.99 |   59.98 |  284.00 |  20 | 2.00\n20 | ALARME |  307.99 |   59.98 |  284.00 |  20 | 2.00\n</code></pre></div></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "kYMJ",
+      "code_hash": "3a111eb0ef02c877b356ed337d3e12ff",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"validacao-automatica\">Valida\u00e7\u00e3o autom\u00e1tica</h2></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BSwv",
+      "code_hash": "2d61245c327e45563f5ae21734a5a0a0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">\u2705 Tra\u00e7os v\u00e1lidos, urg\u00eancia respeitada, limiares 73/74/82 confirmados (BMC, K=20).</span></span>"
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}
