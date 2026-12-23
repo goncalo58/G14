@@ -176,7 +176,7 @@
     },
     {
       "id": "Hstk",
-      "code_hash": "39172b589ada80a678c9ec412f09352a",
+      "code_hash": "8fdfbee5042f951c680f0b2e288228af",
       "outputs": [
         {
           "type": "data",
@@ -384,7 +384,7 @@
     },
     {
       "id": "AjVT",
-      "code_hash": "e148893b71082b3108074a85cafd9235",
+      "code_hash": "4f7a0b22a8b785c9ff0c934f803cf8f3",
       "outputs": [
         {
           "type": "data",
@@ -423,7 +423,7 @@
     },
     {
       "id": "aqbW",
-      "code_hash": "29782411e7452862c4b41b422aa0ee92",
+      "code_hash": "c0e7e55966c7c284ee88c701f1ee9355",
       "outputs": [
         {
           "type": "data",
@@ -475,7 +475,7 @@
     },
     {
       "id": "yCnT",
-      "code_hash": "718b762f1374db9b07fe7e4f51318c0b",
+      "code_hash": "fa56a056138d4e296461d41f9bdf3034",
       "outputs": [
         {
           "type": "data",
@@ -534,12 +534,12 @@
     },
     {
       "id": "rEll",
-      "code_hash": "25316ef2d643e9e6c37f930988774b1c",
+      "code_hash": "408d1544c012d0400785783fd511f382",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"9-documentacao-e-entrega\">9. Documenta\u00e7\u00e3o e Entrega</h2>\n<h3 id=\"porque-escolhemos-o-z3-lra-e-smt-para-este-problema\">Porque escolhemos o Z3 (LRA e SMT) para este problema?</h3>\n<span class=\"paragraph\">Utiliz\u00e1mos o <strong>Z3 Solver</strong> \u2014 em <strong>aritm\u00e9tica linear real (LRA)</strong> com constantes racionais exatas (<code>Fraction</code> / <code>Q</code>) e tipos enumerados (<code>EnumSort</code>) para modos e r\u00f3tulos \u2014 porque nos permitiu modelar fielmente a composi\u00e7\u00e3o paralela dos quatro aut\u00f3matos h\u00edbridos (<marimo-tex class=\"arithmatex\">||(\\text{Mestre} \\parallel \\text{Canal} \\parallel \\text{Sensor}_1 \\parallel \\text{Sensor}_2||)</marimo-tex>), executar <em>Bounded Model Checking</em> (BMC) incremental com <code>push</code>/<code>pop</code> e provar formalmente invariantes indutivos por 1-indu\u00e7\u00e3o.</span>\n<h3 id=\"porque-e-que-a-combinacao-bmc-pesquisa-binaria-invariantes-indutivos-e-importante\">Porque \u00e9 que a combina\u00e7\u00e3o BMC + Pesquisa Bin\u00e1ria + Invariantes Indutivos \u00e9 importante?</h3>\n<span class=\"paragraph\">O <strong>BMC</strong> permite encontrar contraexemplos concretos (como a viola\u00e7\u00e3o de <marimo-tex class=\"arithmatex\">||(\\varphi_{0,5}||)</marimo-tex>, a insufici\u00eancia do limite <marimo-tex class=\"arithmatex\">||(P||)</marimo-tex> na recupera\u00e7\u00e3o e a viola\u00e7\u00e3o de <marimo-tex class=\"arithmatex\">||(\\varphi_1||)</marimo-tex> com <marimo-tex class=\"arithmatex\">||(P = 12||)</marimo-tex>) e suporta a <strong>pesquisa bin\u00e1ria</strong> para estimar o maior desvio alcan\u00e7\u00e1vel num horizonte finito. No entanto, o BMC n\u00e3o prova seguran\u00e7a para qualquer n\u00famero de passos: \u00e9 a mudan\u00e7a de vari\u00e1vel para o desvio relativo <marimo-tex class=\"arithmatex\">||(e_i = c_i - T||)</marimo-tex> aliada aos <strong>invariantes indutivos</strong> (<code>e_invariante</code>) que fecha a prova de seguran\u00e7a (<marimo-tex class=\"arithmatex\">||(\\varphi_\\Delta||)</marimo-tex>) e o tempo m\u00e1ximo de recupera\u00e7\u00e3o (<marimo-tex class=\"arithmatex\">||(P + d_{\\max}||)</marimo-tex>) para todo o horizonte infinito.</span>\n<h3 id=\"uso-de-ferramentas-llm-registo-de-dialogo\">Uso de Ferramentas LLM (Registo de Di\u00e1logo)</h3>\n<span class=\"paragraph\">O link para o di\u00e1logo integral com o LLM est\u00e1 dispon\u00edvel aqui: <strong>[INSERIR_LINK_AQUI]</strong></span>\n<span class=\"paragraph\">Durante o desenvolvimento, o uso do LLM focou-se em tr\u00eas pilares:</span>\n<ol>\n<li><strong>Modela\u00e7\u00e3o e Composi\u00e7\u00e3o Paralela:</strong> Desenho dos quatro aut\u00f3matos h\u00edbridos em Mermaid, mudan\u00e7a de vari\u00e1vel <marimo-tex class=\"arithmatex\">||(e_i = c_i - T||)</marimo-tex> para manter o sistema em LRA, e implementa\u00e7\u00e3o modular de <code>mestre</code>, <code>canal</code>, <code>sensor(i)</code> e <code>compoe</code> sincronizada por r\u00f3tulos (<code>envia</code>, <code>entrega</code>, <code>tempo</code>).</li>\n<li><strong>Verifica\u00e7\u00e3o e Provas Formais:</strong> Implementa\u00e7\u00e3o do BMC incremental (<code>push</code>/<code>pop</code>), pesquisa bin\u00e1ria (<code>maior_desvio</code>), dedu\u00e7\u00e3o do majorante anal\u00edtico <marimo-tex class=\"arithmatex\">||(\\Delta_{\\text{anal\u00edtico}}||)</marimo-tex>, constru\u00e7\u00e3o do invariante indutivo de seguran\u00e7a e formula\u00e7\u00e3o da recupera\u00e7\u00e3o como seguran\u00e7a com o rel\u00f3gio auxiliar <marimo-tex class=\"arithmatex\">||(w||)</marimo-tex>.</li>\n<li><strong>Valida\u00e7\u00e3o e Formata\u00e7\u00e3o em Marimo:</strong> Alinhamento com a estrutura do Cap\u00edtulo 5 (<code>with app.setup:</code>, uma defini\u00e7\u00e3o por c\u00e9lula), apresenta\u00e7\u00e3o dos tra\u00e7os em tabelas Markdown e gr\u00e1ficos <code>matplotlib</code>, e valida\u00e7\u00e3o autom\u00e1tica de todos os requisitos com <code>pytest</code>.</li>\n</ol></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"9-documentacao-e-entrega\">9. Documenta\u00e7\u00e3o e Entrega</h2>\n<h3 id=\"porque-escolhemos-o-z3-lra-e-smt-para-este-problema\">Porque escolhemos o Z3 (LRA e SMT) para este problema?</h3>\n<span class=\"paragraph\">Utiliz\u00e1mos o <strong>Z3 Solver</strong> \u2014 em <strong>aritm\u00e9tica linear real (LRA)</strong> com constantes racionais exatas (<code>Fraction</code> / <code>Q</code>) e tipos enumerados (<code>EnumSort</code>) para modos e r\u00f3tulos \u2014 porque nos permitiu modelar fielmente a composi\u00e7\u00e3o paralela dos quatro aut\u00f3matos h\u00edbridos (<marimo-tex class=\"arithmatex\">||(\\text{Mestre} \\parallel \\text{Canal} \\parallel \\text{Sensor}_1 \\parallel \\text{Sensor}_2||)</marimo-tex>), executar <em>Bounded Model Checking</em> (BMC) incremental com <code>push</code>/<code>pop</code> e provar formalmente invariantes indutivos por 1-indu\u00e7\u00e3o.</span>\n<h3 id=\"porque-e-que-a-combinacao-bmc-pesquisa-binaria-invariantes-indutivos-e-importante\">Porque \u00e9 que a combina\u00e7\u00e3o BMC + Pesquisa Bin\u00e1ria + Invariantes Indutivos \u00e9 importante?</h3>\n<span class=\"paragraph\">O <strong>BMC</strong> permite encontrar contraexemplos concretos (como a viola\u00e7\u00e3o de <marimo-tex class=\"arithmatex\">||(\\varphi_{0,5}||)</marimo-tex>, a insufici\u00eancia do limite <marimo-tex class=\"arithmatex\">||(P||)</marimo-tex> na recupera\u00e7\u00e3o e a viola\u00e7\u00e3o de <marimo-tex class=\"arithmatex\">||(\\varphi_1||)</marimo-tex> com <marimo-tex class=\"arithmatex\">||(P = 12||)</marimo-tex>) e suporta a <strong>pesquisa bin\u00e1ria</strong> para estimar o maior desvio alcan\u00e7\u00e1vel num horizonte finito. No entanto, o BMC n\u00e3o prova seguran\u00e7a para qualquer n\u00famero de passos: \u00e9 a mudan\u00e7a de vari\u00e1vel para o desvio relativo <marimo-tex class=\"arithmatex\">||(e_i = c_i - T||)</marimo-tex> aliada aos <strong>invariantes indutivos</strong> (<code>e_invariante</code>) que fecha a prova de seguran\u00e7a (<marimo-tex class=\"arithmatex\">||(\\varphi_\\Delta||)</marimo-tex>) e o tempo m\u00e1ximo de recupera\u00e7\u00e3o (<marimo-tex class=\"arithmatex\">||(P + d_{\\max}||)</marimo-tex>) para todo o horizonte infinito.</span>\n<h3 id=\"uso-de-ferramentas-llm-registo-de-dialogo\">Uso de Ferramentas LLM (Registo de Di\u00e1logo)</h3>\n<span class=\"paragraph\">O link para o di\u00e1logo integral com o LLM est\u00e1 dispon\u00edvel aqui: <strong><a href=\"https://share.gemini.google/KTXcZfBHEJzl\" rel=\"noopener noreferrer\" target=\"_blank\">https://share.gemini.google/KTXcZfBHEJzl</a></strong></span>\n<span class=\"paragraph\">Durante o desenvolvimento, o uso do LLM focou-se em tr\u00eas pilares:</span>\n<ol>\n<li><strong>Modela\u00e7\u00e3o e Composi\u00e7\u00e3o Paralela:</strong> Desenho dos quatro aut\u00f3matos h\u00edbridos em Mermaid, mudan\u00e7a de vari\u00e1vel <marimo-tex class=\"arithmatex\">||(e_i = c_i - T||)</marimo-tex> para manter o sistema em LRA, e implementa\u00e7\u00e3o modular de <code>mestre</code>, <code>canal</code>, <code>sensor(i)</code> e <code>compoe</code> sincronizada por r\u00f3tulos (<code>envia</code>, <code>entrega</code>, <code>tempo</code>).</li>\n<li><strong>Verifica\u00e7\u00e3o e Provas Formais:</strong> Implementa\u00e7\u00e3o do BMC incremental (<code>push</code>/<code>pop</code>), pesquisa bin\u00e1ria (<code>maior_desvio</code>), dedu\u00e7\u00e3o do majorante anal\u00edtico <marimo-tex class=\"arithmatex\">||(\\Delta_{\\text{anal\u00edtico}}||)</marimo-tex>, constru\u00e7\u00e3o do invariante indutivo de seguran\u00e7a e formula\u00e7\u00e3o da recupera\u00e7\u00e3o como seguran\u00e7a com o rel\u00f3gio auxiliar <marimo-tex class=\"arithmatex\">||(w||)</marimo-tex>.</li>\n<li><strong>Valida\u00e7\u00e3o e Formata\u00e7\u00e3o em Marimo:</strong> Alinhamento com a estrutura do Cap\u00edtulo 5 (<code>with app.setup:</code>, uma defini\u00e7\u00e3o por c\u00e9lula), apresenta\u00e7\u00e3o dos tra\u00e7os em tabelas Markdown e gr\u00e1ficos <code>matplotlib</code>, e valida\u00e7\u00e3o autom\u00e1tica de todos os requisitos com <code>pytest</code>.</li>\n</ol></span>"
           }
         }
       ],

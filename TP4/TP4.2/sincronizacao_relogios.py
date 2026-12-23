@@ -209,7 +209,7 @@ def estado_base(k, com_w=False):
         X["w"] = Real(f"w_{k}")
     return X
 
-
+# [LLM START]
 @app.function
 def mestre(params):
     """Componente Mestre: variáveis ('x',) e transições locais para envia e tempo."""
@@ -251,7 +251,7 @@ def canal(params):
         }
 
     return {"nome": "Canal", "vars": ("c_modo", "y"), "relacoes": relacoes}
-
+# [LLM END]
 
 @app.function
 def sensor(i, params, sem_perdas=False):
@@ -291,6 +291,7 @@ def sensor(i, params, sem_perdas=False):
 
 
 @app.function
+#[LLM START]
 def compoe(componentes, com_w=False):
     """Constrói a relação de transição global sincronizada por rótulo."""
     rotulos = (ENVIA, ENTREGA, TEMPO)
@@ -322,6 +323,7 @@ def compoe(componentes, com_w=False):
         return Or(list(trans_por_rotulo(X, Y).values()))
 
     return trans, trans_por_rotulo
+#[LLM END]
 
 
 @app.function
@@ -630,6 +632,7 @@ def e_invariante(S, inv, prop, init_fn=None):
 
 @app.function
 def inv_seguranca(X, params):
+    #[LLM START]
     """Invariante indutivo que prova φ_Δ para qualquer número de passos."""
     P = q(params["P"])
     rho = q(params["rho"])
@@ -658,7 +661,7 @@ def inv_seguranca(X, params):
             )),
         ))
     return And(est_canal, *sensores)
-
+#[LLM END]
 
 @app.cell
 def _(S_base, maj_base):
@@ -700,6 +703,7 @@ def _():
 
 @app.function
 def init_recuperacao(X, params):
+    #[LLM START]
     """Estado inicial válido da fase sem perdas: Sensor 1 em DESSINC, w = 0 e Sensor 2 consistente."""
     P, d_max = q(params["P"]), q(params["d_max"])
     K = params["K"]
@@ -728,6 +732,7 @@ def inv_recuperacao(X, params):
             And(X["c_modo"] == TRANSITO, X["y"] >= 0, X["y"] <= d_max, X["w"] >= 0, X["w"] <= P + X["y"]),
         ),
     )
+#[LLM END]
 
 
 @app.cell
@@ -771,6 +776,7 @@ def _():
 
 @app.cell
 def _():
+    #[LLM START]
     params_p12 = dict(PARAMS_BASE, P=Fraction(12))
     S_p12 = cria_sistema(params_p12)
     res_p12 = bmc(S_p12, lambda X: phi_delta(X, Fraction(1)), K=16)
@@ -793,6 +799,7 @@ def _():
     else:
         _blocos.append(mo.md("Sem violação encontrada até $K = 16$."))
     mo.vstack(_blocos)
+    #[LLM END]
     return
 
 
@@ -914,7 +921,7 @@ def _():
     O **BMC** permite encontrar contraexemplos concretos (como a violação de $\varphi_{0,5}$, a insuficiência do limite $P$ na recuperação e a violação de $\varphi_1$ com $P = 12$) e suporta a **pesquisa binária** para estimar o maior desvio alcançável num horizonte finito. No entanto, o BMC não prova segurança para qualquer número de passos: é a mudança de variável para o desvio relativo $e_i = c_i - T$ aliada aos **invariantes indutivos** (`e_invariante`) que fecha a prova de segurança ($\varphi_\Delta$) e o tempo máximo de recuperação ($P + d_{\max}$) para todo o horizonte infinito.
 
     ### Uso de Ferramentas LLM (Registo de Diálogo)
-    O link para o diálogo integral com o LLM está disponível aqui: **[INSERIR_LINK_AQUI]**
+    O link para o diálogo integral com o LLM está disponível aqui: **https://share.gemini.google/KTXcZfBHEJzl**
 
 
     Durante o desenvolvimento, o uso do LLM focou-se em três pilares:
